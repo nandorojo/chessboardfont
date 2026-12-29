@@ -149,7 +149,6 @@ def test_playground_examples(font):
     import re
     page = (ROOT / "web" / "index.html").read_text()
     listed = re.findall(r'^  \["[^"]+", "([^"]+)"\],$', page, re.M)
-    listed = [x for x in listed if x != "d4e4"]
     assert len(listed) >= 10
     for text in listed:
         game = chess.pgn.read_game(io.StringIO(text))

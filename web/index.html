@@ -49,6 +49,7 @@ code,textarea,pre,.asText{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospa
 
 .entry{scroll-margin-top:12px}
 label{font-weight:500}
+#try{flex:1 0 100%;font-weight:500}
 .switch{display:inline-flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
 .switch input{appearance:none;-webkit-appearance:none;margin:0;width:50px;height:30px;border-radius:15px;background:#a9b0b9;cursor:pointer;transition:background .15s}
 .switch input::before{content:"";display:block;width:24px;height:24px;margin:3px;border-radius:50%;background:#fff;transition:transform .15s}
@@ -109,6 +110,7 @@ pre .c,pre mark.off,pre mark.off i{color:#646c76}
       <button id="next" aria-label="Type it again" title="Type it again"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 4.5l5.5 5.5-5.5 5.5"/></svg></button></div>
     <textarea id="moves" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="Like d4 d5 c4"></textarea></div>
   <div class="stage" id="stage"><div id="board" role="img" aria-label="Chessboard"> </div></div>
+  <div class="row" id="games" role="group" aria-labelledby="try"><span id="try">Try a famous game</span></div>
   <div class="panel"><label class="switch">Font enabled <input type="checkbox" role="switch" id="enabled" checked></label></div>
   <div class="code">
     <h2>It’s just text in a font</h2>
@@ -136,7 +138,6 @@ pre .c,pre mark.off,pre mark.off i{color:#646c76}
 &lt;/<i class="t">style</i>&gt;</pre>
     <div class="row"><button id="copy">Copy code</button><a class="btn" href="chess.woff2" download>Download WOFF2</a><a class="btn" id="fiddle" href="https://jsfiddle.net/" target="_blank" rel="noopener">Open in JSFiddle</a></div>
   </div>
-  <div class="row" id="games" aria-label="Example games"></div>
 </section>
 
 <section class="band black">
@@ -182,9 +183,8 @@ pre .c,pre mark.off,pre mark.off i{color:#646c76}
 {
 const $ = id => document.getElementById(id);
 const GAMES = [
-  ["Opera Game, 1858", "1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8#"],
-  ["Immortal Game, 1851", "1. e4 e5 2. f4 exf4 3. Bc4 Qh4+ 4. Kf1 b5 5. Bxb5 Nf6 6. Nf3 Qh6 7. d3 Nh5 8. Nh4 Qg5 9. Nf5 c6 10. g4 Nf6 11. Rg1 cxb5 12. h4 Qg6 13. h5 Qg5 14. Qf3 Ng8 15. Bxf4 Qf6 16. Nc3 Bc5 17. Nd5 Qxb2 18. Bd6 Bxg1 19. e5 Qxa1+ 20. Ke2 Na6 21. Nxg7+ Kd8 22. Qf6+ Nxf6 23. Be7#"],
-  ["d4e4", "d4e4"],
+  ["Opera Game", "1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8#"],
+  ["Immortal Game", "1. e4 e5 2. f4 exf4 3. Bc4 Qh4+ 4. Kf1 b5 5. Bxb5 Nf6 6. Nf3 Qh6 7. d3 Nh5 8. Nh4 Qg5 9. Nf5 c6 10. g4 Nf6 11. Rg1 cxb5 12. h4 Qg6 13. h5 Qg5 14. Qf3 Ng8 15. Bxf4 Qf6 16. Nc3 Bc5 17. Nd5 Qxb2 18. Bd6 Bxg1 19. e5 Qxa1+ 20. Ke2 Na6 21. Nxg7+ Kd8 22. Qf6+ Nxf6 23. Be7#"],
 ];
 const LINES = [
   ["Queen’s Gambit", "d4 d5 c4"],
@@ -247,7 +247,7 @@ new ResizeObserver(draw).observe($("stage"));
 $("stage").onclick = () => { if (!board.classList.contains("asText")) moves.focus() };
 $("enabled").onchange = e => { board.classList.toggle("asText", !e.target.checked); draw() };
 
-$("games").innerHTML = GAMES.map(([name], i) => `<button data-i="${i}">${name}</button>`).join("");
+$("games").innerHTML += GAMES.map(([name], i) => `<button data-i="${i}">${name}</button>`).join("");
 $("games").onclick = e => { const b = e.target.closest("button"); if (b) load(GAMES[b.dataset.i][1]) };
 $("lines").innerHTML = LINES.map(([name, text], i) =>
   `<button data-i="${i}"><span class="mini"><span aria-hidden="true">${text}</span></span><b>${name}</b><code>${text.replace(/\S+/g, "<span>$&</span>")}</code></button>`).join("");
