@@ -12,12 +12,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;500;600;700&display=swap">
 <style>
 @font-face{font-family:"chess.ttf";src:url(chess.woff2) format("woff2");font-display:block}
-:root{--beige:#efe3cb;--pale:#fbf7ee;--blue:#5f8dbf;--deep:#1f3f63;--ink:#15171c}
+:root{--beige:#efe3cb;--soft:#f5f7fa;--blue:#5f8dbf;--deep:#1f3f63;--ink:#15171c}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;color-scheme:light;background:var(--pale);color:var(--ink);font:400 17px/1.5 Jost,Futura,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:400 17px/1.5 Jost,Futura,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,56px);padding-inline:max(16px,calc((100vw - 960px)/2))}
 h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:0}
 h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:600;letter-spacing:-.01em;margin:0 0 20px}
@@ -45,10 +45,16 @@ code,textarea,pre,.asText{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospa
 }
 /* This is the whole renderer. */
 #board{font-family:"chess.ttf";font-size:100cqw;line-height:1;white-space:pre;height:1em;overflow:hidden}
-#board.asText{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:clamp(17px,4.4cqw,28px);line-height:1.5;white-space:pre-wrap;height:100cqw;overflow:auto;padding:1em;background:var(--beige)}
+#board.asText{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:clamp(17px,4.4cqw,28px);line-height:1.5;white-space:pre-wrap;height:100cqw;overflow:auto;padding:1em;background:var(--soft)}
 
 .entry{scroll-margin-top:12px}
 label{font-weight:500}
+.switch{display:inline-flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.switch input{appearance:none;-webkit-appearance:none;margin:0;width:50px;height:30px;border-radius:15px;background:#a9b0b9;cursor:pointer;transition:background .15s}
+.switch input::before{content:"";display:block;width:24px;height:24px;margin:3px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch input:checked{background:var(--ink)}
+.switch input:checked::before{transform:translateX(20px)}
+@media(prefers-reduced-motion:reduce){.switch input,.switch input::before{transition:none}}
 .bar{display:flex;align-items:center;gap:12px}
 .bar label{margin-right:auto}
 .bar button{position:relative;min-height:0;width:32px;height:28px;padding:0;border:0}
@@ -80,9 +86,12 @@ dt{font:400 15px/1.6 "IBM Plex Mono",ui-monospace,monospace}
 dd{margin:0}
 @media(max-width:480px){dl div{grid-template-columns:minmax(0,1fr)}}
 .code h2{font-size:clamp(22px,2.6vw,28px);margin:10px 0 12px}
-pre b{font-weight:500;color:#8fbcec}
-#css{white-space:pre-wrap;overflow-wrap:anywhere}
-pre{margin:0 0 14px;padding:16px;background:var(--ink);color:#f3eee3;font-size:14px;line-height:1.6;overflow-x:auto}
+pre{margin:0 0 14px;padding:14px 16px;background:var(--soft);color:#24292e;font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+/* Tokens colored once with Shiki (github-light) and pasted into the page. */
+pre i{font-style:normal;color:#005cc5}
+pre .t{color:#22863a}pre .k{color:#d73a49}pre .f{color:#6f42c1}pre .s{color:#032f62}pre .o{color:#b54f00}
+pre mark{display:block;margin:0 -16px;padding:0 16px;background:#dbe7f4;color:inherit}
+pre mark.off,pre mark.off i{color:#6a737d}
 .how p+p{margin-top:14px}
 </style>
 </head>
@@ -100,10 +109,21 @@ pre{margin:0 0 14px;padding:16px;background:var(--ink);color:#f3eee3;font-size:1
       <button id="next" aria-label="Type it again" title="Type it again"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 4.5l5.5 5.5-5.5 5.5"/></svg></button></div>
     <textarea id="moves" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="Like d4 d5 c4"></textarea></div>
   <div class="stage" id="stage"><div id="board" role="img" aria-label="Chessboard"> </div></div>
-  <div class="row panel"><button id="asText">Turn the font off</button></div>
+  <div class="panel"><label class="switch">Font enabled <input type="checkbox" role="switch" id="enabled" checked></label></div>
   <div class="code">
     <h2>It’s just text in a font</h2>
-    <pre id="css"></pre>
+    <pre id="css">&lt;<i class="t">div</i> <i class="f">class</i>=<i class="s">"board"</i>&gt;<span id="codeMoves"></span>&lt;/<i class="t">div</i>&gt;
+
+&lt;<i class="t">style</i>&gt;
+<i class="k">@font-face</i> {
+  <i>font-family</i>: <i class="s">"chess.ttf"</i>;
+  <i>src</i>: <i>url</i>(<i class="o">chess.woff2</i>);
+}
+<i class="f">.board</i> {
+<mark id="codeFont">  <span id="codeOpen"></span><i>font</i>: <i id="codeSize">400</i><i class="k">px</i>/<i>1</i> <i class="s">"chess.ttf"</i>;<span id="codeClose"></span>
+</mark>  <i>white-space</i>: <i>nowrap</i>;
+}
+&lt;/<i class="t">style</i>&gt;</pre>
     <div class="row"><button id="copy">Copy code</button><a class="btn" href="chess.woff2" download>Download WOFF2</a></div>
   </div>
   <div class="row" id="games" aria-label="Example games"></div>
@@ -141,6 +161,11 @@ pre{margin:0 0 14px;padding:16px;background:var(--ink);color:#f3eee3;font-size:1
       <div><dt>font-palette</dt><dd>Your own square and piece colors</dd></div>
     </dl>
   </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>Inspiration</h2>
+  <p>Inspired by <a href="https://x.com/shuding/status/2135014212271550877">Geist Mono Highlight</a> by Vercel’s Shu Ding.</p>
 </section>
 </main>
 <script>
@@ -183,19 +208,11 @@ function draw() {
   const text = moves.value.replace(/\s+/g, " ").trim(), off = board.classList.contains("asText");
   board.textContent = text || "\u00a0";
   board.setAttribute("aria-label", text ? "Chessboard after " + text : "Chessboard, starting position");
-  const font = `font: ${Math.round($("stage").clientWidth)}px/1 "chess.ttf";`;
-  $("css").innerHTML = esc(`<div class="board">${text ? esc(text) : "&nbsp;"}</div>
-
-<style>
-@font-face {
-  font-family: "chess.ttf";
-  src: url(chess.woff2);
-}
-.board {
-  ${off ? `/* ${font} */` : font}
-  white-space: nowrap;
-}
-</style>`).replace(esc(font), "<b>$&</b>");
+  $("codeMoves").textContent = text ? esc(text) : "&nbsp;";
+  $("codeSize").textContent = Math.round($("stage").clientWidth);
+  $("codeOpen").textContent = off ? "/* " : "";
+  $("codeClose").textContent = off ? " */" : "";
+  $("codeFont").classList.toggle("off", off);
   $("prev").disabled = !text;
   $("next").disabled = moves.value === full;
   store.set("chessfont:moves", full);
@@ -218,11 +235,7 @@ $("next").onclick = () => step(1);
 moves.addEventListener("input", () => load(moves.value));
 new ResizeObserver(draw).observe($("stage"));
 $("stage").onclick = () => { if (!board.classList.contains("asText")) moves.focus() };
-$("asText").onclick = e => {
-  const off = board.classList.toggle("asText");
-  e.currentTarget.textContent = off ? "Turn the font on" : "Turn the font off";
-  draw();
-};
+$("enabled").onchange = e => { board.classList.toggle("asText", !e.target.checked); draw() };
 
 $("games").innerHTML = GAMES.map(([name], i) => `<button data-i="${i}">${name}</button>`).join("");
 $("games").onclick = e => { const b = e.target.closest("button"); if (b) load(GAMES[b.dataset.i][1]) };
