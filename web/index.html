@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;500;600;700&display=swap">
 <style>
 @font-face{font-family:"chess.ttf";src:url(chess.woff2) format("woff2");font-display:block}
-:root{--beige:#efe3cb;--soft:#f5f7fa;--blue:#5f8dbf;--deep:#1f3f63;--ink:#15171c}
+:root{--beige:#efe3cb;--soft:#f5f7fa;--blue:#5f8dbf;--ink:#15171c}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
@@ -28,7 +28,7 @@ code,textarea,pre,.asText{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospa
 .hero{padding-bottom:0}
 .hero p{margin:12px 0 22px;font-size:clamp(19px,2.4vw,22px);line-height:1.4}
 .hero a.go{background:var(--ink);color:#fff}
-.hero a.go:hover{background:var(--deep)}
+.hero a.go:hover{background:#3a3d45}
 
 /* The text box and the board are sized to share one screen, even when a phone
    keyboard takes half of it (--view is the height that is left). */
@@ -65,10 +65,10 @@ textarea{display:block;width:100%;margin-top:6px;height:80px;min-height:56px;res
 button,.btn{font:500 16px/1 Jost,Futura,system-ui,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:0;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 @media(hover:hover){button:hover,.btn:hover{background:rgba(21,23,28,.08)}}
 
-:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.blue{background:var(--deep);color:#fff}
-.blue :focus-visible{outline-color:#fff}
+.black{background:#0a0a0a;color:#fff}
+.black :focus-visible{outline-color:#fff}
 .lines{display:grid;gap:28px 20px;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:760px){.lines{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
 .lines button{display:block;border:0;padding:0;text-align:left;width:100%;min-height:0;background:none!important}
@@ -117,7 +117,7 @@ pre mark.off,pre mark.off i{color:#6a737d}
 &lt;<i class="t">style</i>&gt;
 <i class="k">@font-face</i> {
   <i>font-family</i>: <i class="s">"chess.ttf"</i>;
-  <i>src</i>: <i>url</i>(<i class="o">chess.woff2</i>);
+  <i>src</i>: <i>url</i>(<i class="o">https://cdn.jsdelivr.net/gh/nandorojo/chessfont@master/dist/chess.woff2</i>);
 }
 <i class="f">.board</i> {
 <mark id="codeFont">  <span id="codeOpen"></span><i>font</i>: <i id="codeSize">400</i><i class="k">px</i>/<i>1</i> <i class="s">"chess.ttf"</i>;<span id="codeClose"></span>
@@ -129,7 +129,7 @@ pre mark.off,pre mark.off i{color:#6a737d}
   <div class="row" id="games" aria-label="Example games"></div>
 </section>
 
-<section class="band blue">
+<section class="band black">
   <h2>Each board here is one line of text</h2>
   <div class="lines" id="lines"></div>
 </section>

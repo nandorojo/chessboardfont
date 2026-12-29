@@ -4,7 +4,7 @@ A chess board embedded entirely in a font family. By [@fernandorojo](https://x.c
 
 ```html
 <style>
-  @font-face { font-family: "chess.ttf"; src: url(chess.woff2); }
+  @font-face { font-family: "chess.ttf"; src: url(https://cdn.jsdelivr.net/gh/nandorojo/chessfont@master/dist/chess.woff2); }
   .board { font: 400px/1 "chess.ttf"; white-space: nowrap; }
 </style>
 
