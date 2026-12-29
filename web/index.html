@@ -35,10 +35,13 @@ code,textarea,pre,.asText{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospa
 .play{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);padding-top:clamp(24px,3.4vw,40px)}
 .stage{container-type:inline-size;cursor:text;justify-self:center;width:min(100%,max(200px,calc(var(--view,100svh) - 150px)))}
 @media(min-width:760px){
- .play{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:16px 36px}
- .stage{grid-row:1/3;grid-column:1;grid-row-start:1;width:clamp(320px,calc(100svh - 330px),480px)}
- .entry,.panel{grid-column:2}
- .play textarea{height:150px}
+ .play{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;gap:16px 36px}
+ .stage{grid-area:1/1/5/2;width:clamp(320px,calc(100svh - 330px),480px)}
+ .entry,.steps,.panel,#games{grid-column:2}
+ .panel{grid-row:3}
+ #games{grid-row:4;align-content:start}
+ .code{grid-area:5/1/6/3;margin-top:20px}
+ .play textarea{height:128px}
 }
 /* This is the whole renderer. */
 #board{font-family:"chess.ttf";font-size:100cqw;line-height:1;white-space:pre;height:1em;overflow:hidden;font-palette:--mine}
@@ -59,6 +62,7 @@ button[aria-pressed=true]{background:var(--ink);color:#fff}
 .steps button{flex:none;width:44px;padding:0}
 .steps svg{width:20px;height:20px;fill:currentColor}
 .steps input{flex:1 1 60px;height:44px;accent-color:var(--ink);margin:0}
+#hint{flex:1 0 100%;font-size:15px;line-height:1.3;opacity:.75}
 #count{min-width:6.5ch;text-align:right;font-variant-numeric:tabular-nums}
 input[type=color]{width:44px;height:44px;padding:0;border:2px solid var(--ink);background:none;cursor:pointer;border-radius:0}
 input[type=color]::-webkit-color-swatch-wrapper{padding:0}
@@ -83,6 +87,9 @@ dl div{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:4px
 dt{font:400 15px/1.6 "IBM Plex Mono",ui-monospace,monospace}
 dd{margin:0}
 @media(max-width:480px){dl div{grid-template-columns:minmax(0,1fr)}}
+.code h2{font-size:clamp(22px,2.6vw,28px);margin:10px 0 12px}
+pre b{font-weight:500;color:#8fbcec}
+#css{white-space:pre-wrap;overflow-wrap:anywhere}
 pre{margin:0 0 14px;padding:16px;background:var(--ink);color:#f3eee3;font-size:14px;line-height:1.6;overflow-x:auto}
 .how p+p{margin-top:14px}
 </style>
@@ -97,17 +104,18 @@ pre{margin:0 0 14px;padding:16px;background:var(--ink);color:#f3eee3;font-size:1
 
 <section class="band play" id="playground">
   <div class="entry"><label for="moves">Type some moves</label>
-    <textarea id="moves" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="d4 d5 c4"></textarea></div>
+    <textarea id="moves" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="Like d4 d5 c4"></textarea></div>
   <div class="stage" id="stage"><div id="board" class="last" role="img" aria-label="Chessboard"> </div></div>
-  <div class="panel">
-    <div class="row steps">
-      <button id="first" aria-label="Start position"><svg viewBox="0 0 20 20"><path d="M3 3h3v14H3zM17 3v14L7 10z"/></svg></button>
-      <button id="prev" aria-label="Previous move"><svg viewBox="0 0 20 20"><path d="M15 3v14L5 10z"/></svg></button>
-      <button id="next" aria-label="Next move"><svg viewBox="0 0 20 20"><path d="M5 3v14l10-7z"/></svg></button>
-      <button id="end" aria-label="Last move"><svg viewBox="0 0 20 20"><path d="M14 3h3v14h-3zM3 3v14l10-7z"/></svg></button>
+  <div class="row steps">
+      <button id="first" aria-label="Delete all moves"><svg viewBox="0 0 20 20"><path d="M3 3h3v14H3zM17 3v14L7 10z"/></svg></button>
+      <button id="prev" aria-label="Delete the last move"><svg viewBox="0 0 20 20"><path d="M15 3v14L5 10z"/></svg></button>
+      <button id="next" aria-label="Type the next move"><svg viewBox="0 0 20 20"><path d="M5 3v14l10-7z"/></svg></button>
+      <button id="end" aria-label="Type all moves"><svg viewBox="0 0 20 20"><path d="M14 3h3v14h-3zM3 3v14l10-7z"/></svg></button>
       <input id="ply" type="range" min="0" max="0" value="0" aria-label="Position in the game">
       <output id="count" for="ply"></output>
-    </div>
+      <p id="hint">The arrows delete and retype moves in the box.</p>
+  </div>
+  <div class="panel">
     <div class="row">
       <button id="asText" aria-pressed="false">Turn the font off</button>
       <button id="flip" aria-pressed="false">Flip</button>
@@ -119,8 +127,13 @@ pre{margin:0 0 14px;padding:16px;background:var(--ink);color:#f3eee3;font-size:1
       <span class="label">Squares</span>
       <button id="reset" hidden>Reset</button>
     </div>
-    <div class="row" id="games" aria-label="Example games"></div>
   </div>
+  <div class="code">
+    <h2>It’s just text in a font</h2>
+    <pre id="css"></pre>
+    <div class="row"><button id="copy">Copy code</button><a class="btn" href="chess.woff2" download>Download WOFF2</a></div>
+  </div>
+  <div class="row" id="games" aria-label="Example games"></div>
 </section>
 
 <section class="band blue">
@@ -144,22 +157,7 @@ pre{margin:0 0 14px;padding:16px;background:var(--ink);color:#f3eee3;font-size:1
     </dl>
   </div>
   <div class="how">
-    <h2>Use it</h2>
-    <pre id="css">@font-face {
-  font-family: "chess.ttf";
-  src: url(chess.woff2);
-}
-.board {
-  /* a 400px board */
-  font: 400px/1 "chess.ttf";
-  white-space: nowrap;
-}
-/* ss01: tint the last move
-   ss02: Black at the bottom */
-
-&lt;div class="board"&gt;1. e4 e5 2. Nf3&lt;/div&gt;</pre>
-    <div class="row"><button id="copy">Copy</button><a class="btn" href="chess.woff2" download>Download WOFF2</a></div>
-    <h2 style="margin-top:36px">How it works</h2>
+    <h2>How it works</h2>
     <p>Fonts can swap glyphs depending on their neighbours. That is how “fi” becomes one shape. chess.ttf swaps your first character for 64 glyphs, one for each square, and uses the same kind of rule to play each move on them.</p>
     <p>For every half-move, 19 lookups find the target square, trace which pieces can reach it, rule out pinned ones, move the piece and use up the text. The font holds enough passes for 200 moves a side in 59 KB. There is no JavaScript in the board.</p>
   </div>
@@ -187,7 +185,8 @@ const board = $("board"), moves = $("moves"), ply = $("ply");
 const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch {} } };
 
 // Where each move ends in the text, so the buttons can show less of it.
-// Nothing here knows chess: the board only ever receives a shorter string.
+// Stepping back deletes moves from the text box and stepping forward types them
+// again. Nothing here knows chess: the board just gets a shorter string.
 function ends(text) {
   const skip = "\\{[^}]*\\}?|\\[[^\\]]*\\]?|\\((?:[^()]|\\([^()]*\\))*\\)?";
   const uci = /^\s*[a-h][12][a-h][1-8][qrbn]?(\s*[a-h][1-8][a-h][1-8][qrbn]?)*\s*$/.test(text);
@@ -197,22 +196,46 @@ function ends(text) {
   for (const m of text.matchAll(new RegExp(`(${skip})|(${move})`, "g"))) if (m[2]) out.push(m.index + m[0].length);
   return out;
 }
-let stops = [0];
+let full = "", stops = [0]; // full: the whole game, while the box shows part of it
+
+// The block under the board: the same board as a snippet you can paste.
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+let shown = "";
+function code(text = shown) {
+  shown = text;
+  const is = c => board.classList.contains(c), light = $("light").value, dark = $("dark").value;
+  const recolored = light !== "#efe3cb" || dark !== "#5f8dbf";
+  const features = [is("last") && '"ss01"', is("flip") && '"ss02"'].filter(Boolean).join(", ");
+  const font = `font: ${Math.round($("stage").clientWidth)}px/1 "chess.ttf";`;
+  const snippet = [
+    `<div class="board">${esc(text.trim() || "\u00a0")}</div>`, "",
+    "<style>", "@font-face {", '  font-family: "chess.ttf";', "  src: url(chess.woff2);", "}",
+    recolored && `@font-palette-values --mine {\n  font-family: "chess.ttf";\n  override-colors: 0 ${light}, 1 ${dark};\n}`,
+    ".board {", is("asText") ? `  /* ${font} */` : "  " + font, "  white-space: nowrap;",
+    features && `  font-feature-settings: ${features};`,
+    recolored && "  font-palette: --mine;", "}", "</style>",
+  ].filter((x, i) => x || i === 1).join("\n");
+  $("css").innerHTML = esc(snippet).replace(esc(font), "<b>$&</b>");
+}
+new ResizeObserver(() => code()).observe($("stage"));
 function draw() {
   const n = +ply.value, all = n === stops.length - 1;
-  const text = (all ? moves.value : moves.value.slice(0, stops[n])).replace(/\s+/g, " ");
+  const part = all ? full : full.slice(0, stops[n]);
+  if (moves.value !== part) { moves.value = part; moves.scrollTop = moves.scrollHeight }
+  const text = part.replace(/\s+/g, " ");
   board.textContent = text.trim() ? text : "\u00a0";
   board.setAttribute("aria-label", text.trim() ? "Chessboard after " + text : "Chessboard, starting position");
+  code(text);
   $("count").textContent = n + " / " + (stops.length - 1);
   $("first").disabled = $("prev").disabled = n === 0;
   $("next").disabled = $("end").disabled = all;
 }
 function load(text) {
-  if (text !== undefined) moves.value = text;
-  stops = ends(moves.value);
+  full = text ?? moves.value;
+  stops = ends(full);
   ply.max = stops.length - 1;
   ply.value = stops.length - 1;
-  store.set("chessfont:moves", moves.value);
+  store.set("chessfont:moves", full);
   draw();
 }
 const go = n => { ply.value = n; draw() };
@@ -232,6 +255,7 @@ addEventListener("keydown", e => {
 for (const id of ["flip", "last", "asText"]) $(id).onclick = e => {
   const on = board.classList.toggle(id);
   e.currentTarget.setAttribute("aria-pressed", on);
+  code();
   if (id === "asText") e.currentTarget.textContent = on ? "Turn the font on" : "Turn the font off";
 };
 
@@ -239,6 +263,7 @@ const sheet = document.head.appendChild(document.createElement("style"));
 function paint() {
   const [l, d] = [$("light").value, $("dark").value];
   sheet.textContent = `@font-palette-values --mine{font-family:"chess.ttf";override-colors:0 ${l},1 ${d}}`;
+  code();
   $("reset").hidden = l === "#efe3cb" && d === "#5f8dbf";
 }
 $("light").oninput = $("dark").oninput = paint;
@@ -258,7 +283,7 @@ $("copy").onclick = async e => {
   const b = e.currentTarget;
   try { await navigator.clipboard.writeText($("css").textContent); b.textContent = "Copied" }
   catch { getSelection().selectAllChildren($("css")); b.textContent = "Selected" }
-  setTimeout(() => b.textContent = "Copy", 1500);
+  setTimeout(() => b.textContent = "Copy code", 1500);
 };
 
 // Keep the board and the text box on screen together above a phone keyboard.
