@@ -91,7 +91,7 @@ pre{margin:0 0 14px;padding:14px 16px;background:var(--soft);color:#24292e;font-
 pre i{font-style:normal;color:#005cc5}
 pre .t{color:#22863a}pre .k{color:#d73a49}pre .f{color:#6f42c1}pre .s{color:#032f62}pre .o{color:#b54f00}
 pre mark{display:block;margin:0 -16px;padding:0 16px;background:#dbe7f4;color:inherit}
-pre mark.off,pre mark.off i{color:#6a737d}
+pre .c,pre mark.off,pre mark.off i{color:#646c76}
 .how p+p{margin-top:14px}
 </style>
 </head>
@@ -117,14 +117,24 @@ pre mark.off,pre mark.off i{color:#6a737d}
 &lt;<i class="t">style</i>&gt;
 <i class="k">@font-face</i> {
   <i>font-family</i>: <i class="s">"chess.ttf"</i>;
-  <i>src</i>: <i>url</i>(<i class="o">https://cdn.jsdelivr.net/gh/nandorojo/chessfont@master/dist/chess.woff2</i>);
+  <i>src</i>: <i>url</i>(<i class="o">https://chessboardfont.com/chess.ttf</i>);
 }
 <i class="f">.board</i> {
 <mark id="codeFont">  <span id="codeOpen"></span><i>font</i>: <i id="codeSize">400</i><i class="k">px</i>/<i>1</i> <i class="s">"chess.ttf"</i>;<span id="codeClose"></span>
 </mark>  <i>white-space</i>: <i>nowrap</i>;
 }
+
+<i class="c">/* Optional: your own colors */</i>
+<i class="k">@font-palette-values</i> --mine {
+  <i>font-family</i>: <i class="s">"chess.ttf"</i>;
+  <i>override-colors</i>:
+    <i>0</i> <i>#efe3cb</i>, <i>1</i> <i>#5f8dbf</i>, <i class="c">/* light, dark squares */</i>
+    <i>2</i> <i>#ffffff</i>, <i>3</i> <i>#15171c</i>, <i class="c">/* white pieces, outline */</i>
+    <i>4</i> <i>#15171c</i>, <i>5</i> <i>#f3eee3</i>; <i class="c">/* black pieces, outline */</i>
+}
+<i class="f">.board</i> { <i>font-palette</i>: --mine; }
 &lt;/<i class="t">style</i>&gt;</pre>
-    <div class="row"><button id="copy">Copy code</button><a class="btn" href="chess.woff2" download>Download WOFF2</a></div>
+    <div class="row"><button id="copy">Copy code</button><a class="btn" href="chess.woff2" download>Download WOFF2</a><a class="btn" id="fiddle" href="https://jsfiddle.net/" target="_blank" rel="noopener">Open in JSFiddle</a></div>
   </div>
   <div class="row" id="games" aria-label="Example games"></div>
 </section>
@@ -264,6 +274,26 @@ view?.addEventListener("resize", () => {
     document.querySelector(".entry").scrollIntoView({ block: "start" });
   seen = view.height;
 });
+
+$("fiddle").onclick = e => {
+  const [, html, css] = $("css").textContent.match(/^(.*)\s*<style>\s*([^]*?)\s*<\/style>/);
+  if (window.claude?.use) { // claude.ai blocks form posts: copy the code and follow the link to an empty fiddle
+    const b = e.currentTarget;
+    navigator.clipboard.writeText($("css").textContent).then(
+      () => b.textContent = "Copied, paste it in the HTML box", () => b.textContent = "Use Copy code, then paste");
+    setTimeout(() => b.textContent = "Open in JSFiddle", 6000);
+    return;
+  }
+  e.preventDefault();
+  const form = document.createElement("form");
+  form.method = "post"; form.target = "_blank"; form.action = "https://jsfiddle.net/api/post/library/pure/";
+  for (const [name, value] of Object.entries({ title: "chess.ttf", html, css })) {
+    const field = document.createElement("textarea"); // an input would drop the line breaks
+    field.name = name; field.value = value; form.append(field);
+  }
+  form.hidden = true;
+  document.body.append(form); form.submit(); form.remove();
+};
 
 // On claude.ai, pages may not start downloads themselves and have to ask.
 if (window.claude?.use) for (const a of document.querySelectorAll("a[download]")) a.addEventListener("click", async e => {
