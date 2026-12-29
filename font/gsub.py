@@ -1,6 +1,6 @@
 """A tiny GSUB assembler.
 
-fontTools can build GSUB tables, but chessfont relies on something it has no
+fontTools can build GSUB tables, but chess.ttf relies on something it has no
 vocabulary for: thousands of entries in the LookupList that all point at the
 same few Lookup tables. So we write the bytes ourselves.
 

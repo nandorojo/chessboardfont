@@ -2,50 +2,63 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Chessfont playground</title>
-<meta name="claude:search" content="A playground for Chessfont, a color font that turns typed chess moves (PGN or SAN) into a full chessboard using only OpenType glyph substitution. Type or paste a game, step through it, flip the board, recolor it, or switch the font off to see the plain text. Beige and blue board, black and white pieces. Also: chess font, PGN viewer, ligature font.">
+<title>chess.ttf: a chess board embedded in a font</title>
+<meta name="claude:search" content="Homepage and playground for chess.ttf, a color font that turns typed chess moves (PGN or SAN) into a full chessboard using only OpenType glyph substitution. Download the font, type or paste a game, step through it, flip or recolor the board. Beige and blue board, black and white pieces. Also: chess font, PGN viewer, ligature font.">
+<meta name="description" content="A chess board embedded entirely in a font family. Type PGN moves and the font draws the position, with no JavaScript. Free playground and font download.">
+<meta property="og:title" content="chess.ttf">
+<meta property="og:description" content="A chess board embedded entirely in a font family.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" href="Chessfont.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="chess.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;500;600;700&display=swap">
 <style>
-@font-face{font-family:Chessfont;src:url(Chessfont.woff2) format("woff2");font-display:block}
+@font-face{font-family:"chess.ttf";src:url(chess.woff2) format("woff2");font-display:block}
 :root{--beige:#efe3cb;--pale:#fbf7ee;--blue:#5f8dbf;--deep:#1f3f63;--ink:#15171c}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:24px}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;color-scheme:light;background:var(--pale);color:var(--ink);font:400 17px/1.5 Jost,Futura,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(16px,calc((100vw - 1200px)/2))}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(16px,calc((100vw - 960px)/2))}
 h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:0}
 h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:600;letter-spacing:-.01em;margin:0 0 20px}
 p{margin:0;max-width:62ch}
 a{color:inherit;text-underline-offset:3px}
 code,textarea,pre,.asText{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
 
-.play{display:grid;gap:20px clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
-.play header p{margin-top:8px;font-size:19px}
-@media(min-width:860px){
- .play{grid-template-columns:minmax(0,min(56vw,calc(100vh - 80px),680px)) minmax(300px,1fr);grid-template-rows:auto 1fr}
- .stage{grid-row:1/3}
+.hero{padding-bottom:0}
+.hero p{margin:12px 0 22px;font-size:clamp(19px,2.4vw,22px);line-height:1.4}
+.hero a.go{background:var(--ink);color:#fff}
+.hero a.go:hover{background:var(--deep)}
+
+/* The text box and the board are sized to share one screen, even when a phone
+   keyboard takes half of it (--view is the height that is left). */
+.play{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);padding-top:clamp(24px,3.4vw,40px)}
+.stage{container-type:inline-size;cursor:text;justify-self:center;width:min(100%,max(200px,calc(var(--view,100svh) - 150px)))}
+@media(min-width:760px){
+ .play{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:16px 36px}
+ .stage{grid-row:1/3;grid-column:1;grid-row-start:1;width:clamp(320px,calc(100svh - 330px),480px)}
+ .entry,.panel{grid-column:2}
+ .play textarea{height:150px}
 }
-.stage{container-type:inline-size;cursor:text}
 /* This is the whole renderer. */
-#board{font-family:Chessfont;font-size:100cqw;line-height:1;white-space:pre;height:1em;overflow:hidden;font-palette:--mine}
+#board{font-family:"chess.ttf";font-size:100cqw;line-height:1;white-space:pre;height:1em;overflow:hidden;font-palette:--mine}
 #board.last{font-feature-settings:"ss01"}
 #board.flip{font-feature-settings:"ss02"}
 #board.last.flip{font-feature-settings:"ss01","ss02"}
 #board.asText{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:clamp(17px,4.4cqw,28px);line-height:1.5;white-space:pre-wrap;height:100cqw;overflow:auto;padding:1em;background:var(--beige);font-feature-settings:normal}
 
+.entry{scroll-margin-top:12px}
 .panel{display:flex;flex-direction:column;gap:14px}
 label,.label{font-weight:500}
-textarea{display:block;width:100%;margin-top:6px;min-height:148px;resize:vertical;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);padding:12px 14px;font-size:17px;line-height:1.55}
+textarea{display:block;width:100%;margin-top:6px;height:80px;min-height:56px;resize:vertical;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);padding:12px 14px;font-size:17px;line-height:1.55}
 button,.btn{font:500 16px/1 Jost,Futura,system-ui,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:0;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 button:hover,.btn:hover{background:rgba(21,23,28,.08)}
 button[aria-pressed=true]{background:var(--ink);color:#fff}
 :focus-visible{outline:3px solid var(--deep);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.steps button{width:48px;padding:0}
+.steps button{flex:none;width:44px;padding:0}
 .steps svg{width:20px;height:20px;fill:currentColor}
-.steps input{flex:1 1 120px;height:44px;accent-color:var(--ink);margin:0}
+.steps input{flex:1 1 60px;height:44px;accent-color:var(--ink);margin:0}
 #count{min-width:6.5ch;text-align:right;font-variant-numeric:tabular-nums}
 input[type=color]{width:44px;height:44px;padding:0;border:2px solid var(--ink);background:none;cursor:pointer;border-radius:0}
 input[type=color]::-webkit-color-swatch-wrapper{padding:0}
@@ -58,7 +71,7 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:0}
 @media(max-width:760px){.lines{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
 .lines button{display:block;border:0;padding:0;text-align:left;width:100%;min-height:0;background:none!important}
 .lines .mini{display:block;container-type:inline-size}
-.lines .mini span{display:block;font:400 100cqw/1 Chessfont;height:1em;white-space:pre;overflow:hidden}
+.lines .mini span{display:block;font:400 100cqw/1 "chess.ttf";height:1em;white-space:pre;overflow:hidden}
 .lines b{display:block;font-weight:600;font-size:18px;line-height:1.2;margin-top:10px}
 .lines code{display:block;font-size:14px;line-height:1.45;margin-top:4px;color:#d3e0ef}
 .lines code span{white-space:nowrap}
@@ -76,15 +89,17 @@ pre{margin:0 0 14px;padding:16px;background:var(--ink);color:#f3eee3;font-size:1
 </head>
 <body>
 <main>
-<section class="band play">
+<header class="band hero">
+  <h1>chess.ttf</h1>
+  <p>A chess board embedded entirely in a font family. By <a href="https://x.com/fernandorojo">@fernandorojo</a></p>
+  <div class="row"><a class="btn go" href="chess.ttf" download>Download font</a><a class="btn" href="#playground">Try playground</a></div>
+</header>
+
+<section class="band play" id="playground">
+  <div class="entry"><label for="moves">Type some moves</label>
+    <textarea id="moves" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="d4 d5 c4"></textarea></div>
   <div class="stage" id="stage"><div id="board" class="last" role="img" aria-label="Chessboard"> </div></div>
-  <header>
-    <h1>Chessfont</h1>
-    <p>Type chess moves. The font draws the board.</p>
-  </header>
   <div class="panel">
-    <div><label for="moves">Moves</label>
-    <textarea id="moves" rows="5" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="d4 d5 c4"></textarea></div>
     <div class="row steps">
       <button id="first" aria-label="Start position"><svg viewBox="0 0 20 20"><path d="M3 3h3v14H3zM17 3v14L7 10z"/></svg></button>
       <button id="prev" aria-label="Previous move"><svg viewBox="0 0 20 20"><path d="M15 3v14L5 10z"/></svg></button>
@@ -131,20 +146,21 @@ pre{margin:0 0 14px;padding:16px;background:var(--ink);color:#f3eee3;font-size:1
   <div class="how">
     <h2>Use it</h2>
     <pre id="css">@font-face {
-  font-family: Chessfont;
-  src: url(Chessfont.woff2);
+  font-family: "chess.ttf";
+  src: url(chess.woff2);
 }
 .board {
-  font: 400px/1 Chessfont; /* 400px board */
+  /* a 400px board */
+  font: 400px/1 "chess.ttf";
   white-space: nowrap;
 }
 /* ss01: tint the last move
    ss02: Black at the bottom */
 
 &lt;div class="board"&gt;1. e4 e5 2. Nf3&lt;/div&gt;</pre>
-    <div class="row"><button id="copy">Copy</button><!--download--><a class="btn" href="Chessfont.woff2" download>Download WOFF2</a><a class="btn" href="Chessfont.ttf" download>Download TTF</a><!--/download--></div>
+    <div class="row"><button id="copy">Copy</button><a class="btn" href="chess.woff2" download>Download WOFF2</a></div>
     <h2 style="margin-top:36px">How it works</h2>
-    <p>Fonts can swap glyphs depending on their neighbours. That is how “fi” becomes one shape. Chessfont swaps your first character for 64 glyphs, one for each square, and uses the same kind of rule to play each move on them.</p>
+    <p>Fonts can swap glyphs depending on their neighbours. That is how “fi” becomes one shape. chess.ttf swaps your first character for 64 glyphs, one for each square, and uses the same kind of rule to play each move on them.</p>
     <p>For every half-move, 19 lookups find the target square, trace which pieces can reach it, rule out pinned ones, move the piece and use up the text. The font holds enough passes for 200 moves a side in 59 KB. There is no JavaScript in the board.</p>
   </div>
 </section>
@@ -222,7 +238,7 @@ for (const id of ["flip", "last", "asText"]) $(id).onclick = e => {
 const sheet = document.head.appendChild(document.createElement("style"));
 function paint() {
   const [l, d] = [$("light").value, $("dark").value];
-  sheet.textContent = `@font-palette-values --mine{font-family:Chessfont;override-colors:0 ${l},1 ${d}}`;
+  sheet.textContent = `@font-palette-values --mine{font-family:"chess.ttf";override-colors:0 ${l},1 ${d}}`;
   $("reset").hidden = l === "#efe3cb" && d === "#5f8dbf";
 }
 $("light").oninput = $("dark").oninput = paint;
@@ -236,7 +252,7 @@ $("lines").onclick = e => {
   const b = e.target.closest("button");
   if (!b) return;
   load(LINES[b.dataset.i][1]);
-  $("stage").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });
+  $("playground").scrollIntoView();
 };
 $("copy").onclick = async e => {
   const b = e.currentTarget;
@@ -244,6 +260,28 @@ $("copy").onclick = async e => {
   catch { getSelection().selectAllChildren($("css")); b.textContent = "Selected" }
   setTimeout(() => b.textContent = "Copy", 1500);
 };
+
+// Keep the board and the text box on screen together above a phone keyboard.
+const view = window.visualViewport;
+let seen = view ? view.height : 0;
+view?.addEventListener("resize", () => {
+  if (view.scale > 1.01) return; // pinch zoom, not a keyboard
+  document.documentElement.style.setProperty("--view", view.height + "px");
+  if (view.height < seen - 120 && document.activeElement === moves)
+    document.querySelector(".entry").scrollIntoView({ block: "start" });
+  seen = view.height;
+});
+
+// On claude.ai, pages may not start downloads themselves and have to ask.
+if (window.claude?.use) for (const a of document.querySelectorAll("a[download]")) a.addEventListener("click", async e => {
+  e.preventDefault();
+  const file = a.getAttribute("href"), label = a.dataset.label ||= a.textContent;
+  try {
+    const downloads = await window.claude.use("downloads");
+    if (!downloads) throw 0;
+    await downloads.save({ filename: file, data: await (await fetch(file)).blob() });
+  } catch { a.textContent = "Not downloaded"; setTimeout(() => a.textContent = label, 2500) }
+});
 paint();
 load(store.get("chessfont:moves") || "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O");
 }

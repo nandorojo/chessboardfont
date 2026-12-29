@@ -1,4 +1,4 @@
-"""Build dist/Chessfont.ttf and dist/Chessfont.woff2."""
+"""Build dist/chess.ttf and dist/chess.woff2."""
 import pathlib
 import shutil
 import sys
@@ -147,9 +147,9 @@ def build(plies=PLIES):
                 usWinAscent=ascent, usWinDescent=DESCENT, fsSelection=0x40 | 0x80,
                 sxHeight=1024, sCapHeight=1536, version=4)
     fb.setupNameTable({
-        "familyName": "Chessfont", "styleName": "Regular",
-        "uniqueFontIdentifier": "Chessfont " + VERSION, "fullName": "Chessfont",
-        "psName": "Chessfont-Regular", "version": "Version " + VERSION})
+        "familyName": "chess.ttf", "styleName": "Regular",
+        "uniqueFontIdentifier": "chess.ttf " + VERSION, "fullName": "chess.ttf",
+        "psName": "ChessTTF-Regular", "version": "Version " + VERSION})
     fb.setupPost(keepGlyphNames=False, isFixedPitch=0)
     fb.setupCOLR(color, version=0)
     fb.setupCPAL([[rgba(h) for h in PALETTE]])
@@ -173,12 +173,12 @@ if __name__ == "__main__":
     font, m = build()
     out = ROOT / "dist"
     out.mkdir(exist_ok=True)
-    font.save(out / "Chessfont.ttf")
+    font.save(out / "chess.ttf")
     font.flavor = "woff2"
-    font.save(out / "Chessfont.woff2")
-    for f in ("Chessfont.ttf", "Chessfont.woff2"):  # the playground is self-contained
+    font.save(out / "chess.woff2")
+    for f in ("chess.ttf", "chess.woff2"):  # the playground is self-contained
         shutil.copy(out / f, ROOT / "web" / f)
     for k, v in m.gsub.stats.items():
         print("%-20s %d" % (k, v))
-    for f in ("Chessfont.ttf", "Chessfont.woff2"):
+    for f in ("chess.ttf", "chess.woff2"):
         print("%-20s %d KB" % (f, (out / f).stat().st_size // 1024))

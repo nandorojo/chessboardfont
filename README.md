@@ -1,11 +1,11 @@
-# Chessfont
+# chess.ttf
 
-A font that plays chess. Type moves, get a board.
+A chess board embedded entirely in a font family. By [@fernandorojo](https://x.com/fernandorojo).
 
 ```html
 <style>
-  @font-face { font-family: Chessfont; src: url(Chessfont.woff2); }
-  .board { font: 400px/1 Chessfont; white-space: nowrap; }
+  @font-face { font-family: "chess.ttf"; src: url(chess.woff2); }
+  .board { font: 400px/1 "chess.ttf"; white-space: nowrap; }
 </style>
 
 <div class="board">1. e4 e5 2. Nf3 Nc6 3. Bb5</div>
@@ -14,8 +14,8 @@ A font that plays chess. Type moves, get a board.
 That is a 400px board after 3. Bb5. There is no JavaScript: the position is
 worked out by OpenType glyph substitution (GSUB) while the text is being shaped.
 
-- **Font:** `dist/Chessfont.woff2` (59 KB), `dist/Chessfont.ttf`
-- **Playground:** `web/`, a static page. `cd web && python3 -m http.server`
+- **Font:** `dist/chess.woff2` (59 KB), `dist/chess.ttf`
+- **Homepage and playground:** `web/`, a static page. `cd web && python3 -m http.server`
 
 ## What it reads
 
@@ -43,7 +43,7 @@ Each line of text is its own board, so keep a game on one line.
 
 ```css
 @font-palette-values --green {
-  font-family: Chessfont;
+  font-family: "chess.ttf";
   /* 0 light, 1 dark, 2/3 white fill/line, 4/5 black fill/line, 6 last move */
   override-colors: 0 #eeeed2, 1 #769656;
 }

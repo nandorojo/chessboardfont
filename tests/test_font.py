@@ -15,7 +15,7 @@ START = chess.STARTING_FEN.split()[0]
 
 @pytest.fixture(scope="session")
 def font():
-    return Shaper(ROOT / "dist" / "Chessfont.ttf", Machine(PLIES))
+    return Shaper(ROOT / "dist" / "chess.ttf", Machine(PLIES))
 
 
 def after(*sans):
