@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chessfont playground</title>
+<meta name="claude:search" content="A playground for Chessfont, a color font that turns typed chess moves (PGN or SAN) into a full chessboard using only OpenType glyph substitution. Type or paste a game, step through it, flip the board, recolor it, or switch the font off to see the plain text. Beige and blue board, black and white pieces. Also: chess font, PGN viewer, ligature font.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="Chessfont.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:Chessfont;src:url(Chessfont.woff2) format("woff2");font-display:block}
+:root{--beige:#efe3cb;--pale:#fbf7ee;--blue:#5f8dbf;--deep:#1f3f63;--ink:#15171c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;color-scheme:light;background:var(--pale);color:var(--ink);font:400 17px/1.5 Jost,Futura,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(16px,calc((100vw - 1200px)/2))}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:600;letter-spacing:-.01em;margin:0 0 20px}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:3px}
+code,textarea,pre,.asText{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+
+.play{display:grid;gap:20px clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+.play header p{margin-top:8px;font-size:19px}
+@media(min-width:860px){
+ .play{grid-template-columns:minmax(0,min(56vw,calc(100vh - 80px),680px)) minmax(300px,1fr);grid-template-rows:auto 1fr}
+ .stage{grid-row:1/3}
+}
+.stage{container-type:inline-size;cursor:text}
+/* This is the whole renderer. */
+#board{font-family:Chessfont;font-size:100cqw;line-height:1;white-space:pre;height:1em;overflow:hidden;font-palette:--mine}
+#board.last{font-feature-settings:"ss01"}
+#board.flip{font-feature-settings:"ss02"}
+#board.last.flip{font-feature-settings:"ss01","ss02"}
+#board.asText{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:clamp(17px,4.4cqw,28px);line-height:1.5;white-space:pre-wrap;height:100cqw;overflow:auto;padding:1em;background:var(--beige);font-feature-settings:normal}
+
+.panel{display:flex;flex-direction:column;gap:14px}
+label,.label{font-weight:500}
+textarea{display:block;width:100%;margin-top:6px;min-height:148px;resize:vertical;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);padding:12px 14px;font-size:17px;line-height:1.55}
+button,.btn{font:500 16px/1 Jost,Futura,system-ui,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:0;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:hover,.btn:hover{background:rgba(21,23,28,.08)}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.steps button{width:48px;padding:0}
+.steps svg{width:20px;height:20px;fill:currentColor}
+.steps input{flex:1 1 120px;height:44px;accent-color:var(--ink);margin:0}
+#count{min-width:6.5ch;text-align:right;font-variant-numeric:tabular-nums}
+input[type=color]{width:44px;height:44px;padding:0;border:2px solid var(--ink);background:none;cursor:pointer;border-radius:0}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:0}
+input[type=color]::-moz-color-swatch{border:0;border-radius:0}
+
+.blue{background:var(--deep);color:#fff}
+.blue :focus-visible{outline-color:#fff}
+.lines{display:grid;gap:28px 20px;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.lines{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
+.lines button{display:block;border:0;padding:0;text-align:left;width:100%;min-height:0;background:none!important}
+.lines .mini{display:block;container-type:inline-size}
+.lines .mini span{display:block;font:400 100cqw/1 Chessfont;height:1em;white-space:pre;overflow:hidden}
+.lines b{display:block;font-weight:600;font-size:18px;line-height:1.2;margin-top:10px}
+.lines code{display:block;font-size:14px;line-height:1.45;margin-top:4px;color:#d3e0ef}
+.lines code span{white-space:nowrap}
+.lines button:hover b{text-decoration:underline;text-underline-offset:3px}
+
+.two{display:grid;gap:32px clamp(24px,5vw,72px);grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+dl{margin:0;border-top:2px solid var(--ink)}
+dl div{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:4px 16px;padding:10px 0;border-bottom:1px solid rgba(21,23,28,.25)}
+dt{font:400 15px/1.6 "IBM Plex Mono",ui-monospace,monospace}
+dd{margin:0}
+@media(max-width:480px){dl div{grid-template-columns:minmax(0,1fr)}}
+pre{margin:0 0 14px;padding:16px;background:var(--ink);color:#f3eee3;font-size:14px;line-height:1.6;overflow-x:auto}
+.how p+p{margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<section class="band play">
+  <div class="stage" id="stage"><div id="board" class="last" role="img" aria-label="Chessboard"> </div></div>
+  <header>
+    <h1>Chessfont</h1>
+    <p>Type chess moves. The font draws the board.</p>
+  </header>
+  <div class="panel">
+    <div><label for="moves">Moves</label>
+    <textarea id="moves" rows="5" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="d4 d5 c4"></textarea></div>
+    <div class="row steps">
+      <button id="first" aria-label="Start position"><svg viewBox="0 0 20 20"><path d="M3 3h3v14H3zM17 3v14L7 10z"/></svg></button>
+      <button id="prev" aria-label="Previous move"><svg viewBox="0 0 20 20"><path d="M15 3v14L5 10z"/></svg></button>
+      <button id="next" aria-label="Next move"><svg viewBox="0 0 20 20"><path d="M5 3v14l10-7z"/></svg></button>
+      <button id="end" aria-label="Last move"><svg viewBox="0 0 20 20"><path d="M14 3h3v14h-3zM3 3v14l10-7z"/></svg></button>
+      <input id="ply" type="range" min="0" max="0" value="0" aria-label="Position in the game">
+      <output id="count" for="ply"></output>
+    </div>
+    <div class="row">
+      <button id="asText" aria-pressed="false">Turn the font off</button>
+      <button id="flip" aria-pressed="false">Flip</button>
+      <button id="last" aria-pressed="true">Last move</button>
+    </div>
+    <div class="row">
+      <input type="color" id="light" value="#efe3cb" aria-label="Light squares">
+      <input type="color" id="dark" value="#5f8dbf" aria-label="Dark squares">
+      <span class="label">Squares</span>
+      <button id="reset" hidden>Reset</button>
+    </div>
+    <div class="row" id="games" aria-label="Example games"></div>
+  </div>
+</section>
+
+<section class="band blue">
+  <h2>Each board here is one line of text</h2>
+  <div class="lines" id="lines"></div>
+</section>
+
+<section class="band two">
+  <div>
+    <h2>What it reads</h2>
+    <dl>
+      <div><dt>1. e4 e5 2. Nf3</dt><dd>PGN, with or without the numbers</dd></div>
+      <div><dt>d4d5c4dxc4</dt><dd>No spaces needed</dd></div>
+      <div><dt>e2e4 e7e5</dt><dd>From and to squares</dd></div>
+      <div><dt>Nbd2, R1e2, Qh4e1</dt><dd>Which piece moves, when two could. Pinned pieces are ruled out, as PGN expects</dd></div>
+      <div><dt>O-O, 0-0-0</dt><dd>Castling moves the rook too</dd></div>
+      <div><dt>exd6</dt><dd>En passant removes the pawn</dd></div>
+      <div><dt>e8=N, e8Q, e8</dt><dd>Promotion, to a queen unless you say</dd></div>
+      <div><dt>{ } ( ) [ ] $1 !?</dt><dd>Comments, variations, headers and marks are skipped</dd></div>
+      <div><dt>d4e4</dt><dd>If the side to move can’t play it, the other side does. If neither can, it is ignored</dd></div>
+    </dl>
+  </div>
+  <div class="how">
+    <h2>Use it</h2>
+    <pre id="css">@font-face {
+  font-family: Chessfont;
+  src: url(Chessfont.woff2);
+}
+.board {
+  font: 400px/1 Chessfont; /* 400px board */
+  white-space: nowrap;
+}
+/* ss01: tint the last move
+   ss02: Black at the bottom */
+
+&lt;div class="board"&gt;1. e4 e5 2. Nf3&lt;/div&gt;</pre>
+    <div class="row"><button id="copy">Copy</button><!--download--><a class="btn" href="Chessfont.woff2" download>Download WOFF2</a><a class="btn" href="Chessfont.ttf" download>Download TTF</a><!--/download--></div>
+    <h2 style="margin-top:36px">How it works</h2>
+    <p>Fonts can swap glyphs depending on their neighbours. That is how “fi” becomes one shape. Chessfont swaps your first character for 64 glyphs, one for each square, and uses the same kind of rule to play each move on them.</p>
+    <p>For every half-move, 19 lookups find the target square, trace which pieces can reach it, rule out pinned ones, move the piece and use up the text. The font holds enough passes for 200 moves a side in 59 KB. There is no JavaScript in the board.</p>
+  </div>
+</section>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const GAMES = [
+  ["Opera Game, 1858", "1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8#"],
+  ["Immortal Game, 1851", "1. e4 e5 2. f4 exf4 3. Bc4 Qh4+ 4. Kf1 b5 5. Bxb5 Nf6 6. Nf3 Qh6 7. d3 Nh5 8. Nh4 Qg5 9. Nf5 c6 10. g4 Nf6 11. Rg1 cxb5 12. h4 Qg6 13. h5 Qg5 14. Qf3 Ng8 15. Bxf4 Qf6 16. Nc3 Bc5 17. Nd5 Qxb2 18. Bd6 Bxg1 19. e5 Qxa1+ 20. Ke2 Na6 21. Nxg7+ Kd8 22. Qf6+ Nxf6 23. Be7#"],
+  ["d4e4", "d4e4"],
+];
+const LINES = [
+  ["Queen’s Gambit", "d4 d5 c4"],
+  ["Ruy Lopez", "e4 e5 Nf3 Nc6 Bb5"],
+  ["Sicilian Najdorf", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6"],
+  ["King’s Indian", "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6"],
+  ["Nimzo-Indian", "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Ne2"],
+  ["French, Advance", "e4 e6 d4 d5 e5"],
+  ["Fool’s mate", "f3 e5 g4 Qh4#"],
+  ["En passant", "e4 a6 e5 d5 exd6"],
+];
+const board = $("board"), moves = $("moves"), ply = $("ply");
+const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch {} } };
+
+// Where each move ends in the text, so the buttons can show less of it.
+// Nothing here knows chess: the board only ever receives a shorter string.
+function ends(text) {
+  const skip = "\\{[^}]*\\}?|\\[[^\\]]*\\]?|\\((?:[^()]|\\([^()]*\\))*\\)?";
+  const uci = /^\s*[a-h][12][a-h][1-8][qrbn]?(\s*[a-h][1-8][a-h][1-8][qrbn]?)*\s*$/.test(text);
+  const move = uci ? "[a-h][1-8][a-h][1-8][qrbn]?"
+    : "[oO0]-[oO0](?:-[oO0])?|(?:[KQRBNkqrn♔-♟][a-hA-H]?[1-8]?[xX]?|[a-hA-H][xX]?)?[a-hA-H][1-8](?:=[QRBNqrbn]|[QRBN](?![a-hx1-8]))?[+#]?";
+  const out = [0];
+  for (const m of text.matchAll(new RegExp(`(${skip})|(${move})`, "g"))) if (m[2]) out.push(m.index + m[0].length);
+  return out;
+}
+let stops = [0];
+function draw() {
+  const n = +ply.value, all = n === stops.length - 1;
+  const text = (all ? moves.value : moves.value.slice(0, stops[n])).replace(/\s+/g, " ");
+  board.textContent = text.trim() ? text : "\u00a0";
+  board.setAttribute("aria-label", text.trim() ? "Chessboard after " + text : "Chessboard, starting position");
+  $("count").textContent = n + " / " + (stops.length - 1);
+  $("first").disabled = $("prev").disabled = n === 0;
+  $("next").disabled = $("end").disabled = all;
+}
+function load(text) {
+  if (text !== undefined) moves.value = text;
+  stops = ends(moves.value);
+  ply.max = stops.length - 1;
+  ply.value = stops.length - 1;
+  store.set("chessfont:moves", moves.value);
+  draw();
+}
+const go = n => { ply.value = n; draw() };
+
+moves.addEventListener("input", () => load());
+ply.addEventListener("input", draw);
+$("first").onclick = () => go(0);
+$("prev").onclick = () => go(+ply.value - 1);
+$("next").onclick = () => go(+ply.value + 1);
+$("end").onclick = () => go(stops.length - 1);
+$("stage").onclick = () => { if (!board.classList.contains("asText")) moves.focus() };
+addEventListener("keydown", e => {
+  if (e.target.matches("textarea,input") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "ArrowLeft") go(+ply.value - 1);
+  if (e.key === "ArrowRight") go(+ply.value + 1);
+});
+for (const id of ["flip", "last", "asText"]) $(id).onclick = e => {
+  const on = board.classList.toggle(id);
+  e.currentTarget.setAttribute("aria-pressed", on);
+  if (id === "asText") e.currentTarget.textContent = on ? "Turn the font on" : "Turn the font off";
+};
+
+const sheet = document.head.appendChild(document.createElement("style"));
+function paint() {
+  const [l, d] = [$("light").value, $("dark").value];
+  sheet.textContent = `@font-palette-values --mine{font-family:Chessfont;override-colors:0 ${l},1 ${d}}`;
+  $("reset").hidden = l === "#efe3cb" && d === "#5f8dbf";
+}
+$("light").oninput = $("dark").oninput = paint;
+$("reset").onclick = () => { $("light").value = "#efe3cb"; $("dark").value = "#5f8dbf"; paint() };
+
+$("games").innerHTML = GAMES.map(([name], i) => `<button data-i="${i}">${name}</button>`).join("");
+$("games").onclick = e => { const b = e.target.closest("button"); if (b) load(GAMES[b.dataset.i][1]) };
+$("lines").innerHTML = LINES.map(([name, text], i) =>
+  `<button data-i="${i}"><span class="mini"><span aria-hidden="true">${text}</span></span><b>${name}</b><code>${text.replace(/\S+/g, "<span>$&</span>")}</code></button>`).join("");
+$("lines").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  load(LINES[b.dataset.i][1]);
+  $("stage").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });
+};
+$("copy").onclick = async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText($("css").textContent); b.textContent = "Copied" }
+  catch { getSelection().selectAllChildren($("css")); b.textContent = "Selected" }
+  setTimeout(() => b.textContent = "Copy", 1500);
+};
+paint();
+load(store.get("chessfont:moves") || "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O");
+}
+</script>
+</body>
+</html>
