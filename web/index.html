@@ -33,10 +33,10 @@
 <meta name="claude:search" content="Homepage and playground for chess.ttf, a color font that turns typed chess moves (PGN or SAN) into a full chessboard using only OpenType glyph substitution. Download the font, type or paste a game, switch the font off to see the plain text. Beige and blue board, black and white pieces. Also: chess font, PGN viewer, ligature font.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="chess.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;500;600;700&display=swap">
+<link rel="preload" href="jost.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Jost;src:url(jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(plex-mono.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"chess.ttf";src:url(chess.woff2) format("woff2");font-display:block}
 :root{--beige:#efe3cb;--soft:#f5f7fa;--blue:#5f8dbf;--ink:#15171c}
 *{box-sizing:border-box;min-width:0}
@@ -77,6 +77,7 @@ code,textarea,pre,.asText{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospa
 
 .entry{scroll-margin-top:12px}
 label{font-weight:500}
+button,.btn,label{-webkit-user-select:none;user-select:none}
 /* The same switch comments the line in and out. */
 .rule{display:block;font-size:16px;white-space:pre;color:#24292e}
 .rule i{font-style:normal;color:#005cc5}.rule b{font-weight:400;color:#032f62}.rule s{text-decoration:none;display:none}
@@ -139,7 +140,7 @@ pre .c,pre mark.off,pre mark.off i{color:#646c76}
 <main>
 <header class="band hero">
   <h1>chess.ttf</h1>
-  <p>A chess board embedded entirely in a font family. By <a href="https://x.com/fernandorojo">@fernandorojo</a></p>
+  <p>A chess board embedded entirely in a font family. By <a href="https://x.com/fernandorojo" target="_blank" rel="noopener">@fernandorojo</a>.</p>
   <div class="row"><a class="btn go" href="chess.ttf" download>Download font</a><a class="btn" href="#playground">Try playground</a></div>
 </header>
 
@@ -229,7 +230,7 @@ pre .c,pre mark.off,pre mark.off i{color:#646c76}
 
 <section class="band" style="padding-top:0">
   <h2>Inspiration</h2>
-  <p>Inspired by <a href="https://x.com/shuding/status/2135014212271550877">Geist Mono Highlight</a> by Vercel’s Shu Ding.</p>
+  <p>Inspired by <a href="https://x.com/shuding/status/2135014212271550877" target="_blank" rel="noopener">Geist Mono Highlight</a> by Vercel’s Shu Ding.</p>
 </section>
 </main>
 <script>
