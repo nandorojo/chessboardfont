@@ -102,12 +102,9 @@ side.
 
 ## How it works
 
-Fonts can swap glyphs based on the ones next to them. It's how `fi` turns into a
-single character.
-
-`chess.ttf` turns your first character into 64 glyphs, one per square. Then it
-uses the same kind of swaps to find the piece, move it, and delete the text it
-just read. It does this again for every move.
+Fonts can swap glyphs depending on their neighboring characters. That is how `fi`
+becomes one shape. `chess.ttf` swaps your first character for 64 glyphs (one for
+each square) and uses the same kind of rule to play each move on them.
 
 The chess rules are in [`font/rules.py`](font/rules.py), and the pieces are in
 [`font/pieces.py`](font/pieces.py).

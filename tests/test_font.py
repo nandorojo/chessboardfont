@@ -148,7 +148,8 @@ def test_playground_examples(font):
     """Every game on the web page is legal and renders as python-chess has it."""
     import re
     page = (ROOT / "web" / "index.html").read_text()
-    listed = re.findall(r'^  \["[^"]+", "([^"]+)"\],$', page, re.M)
+    listed = re.findall(r'<b>[^<]+</b><code>(.+?)</code>', page)
+    listed = [re.sub(r"</?span>", "", x) for x in listed]
     assert len(listed) >= 10
     for text in listed:
         game = chess.pgn.read_game(io.StringIO(text))
