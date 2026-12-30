@@ -25,7 +25,7 @@
   ],
   "headers": [
     {
-      "source": "/(chess.ttf|chess.woff2)",
+      "source": "/(chess.ttf|chess.woff2|chess.zip)",
       "headers": [
         {
           "key": "Access-Control-Allow-Origin",

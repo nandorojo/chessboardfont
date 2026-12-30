@@ -9,7 +9,7 @@ A chess board embedded entirely in a font family.
 ## Playground & Download
 
 - [Playground](https://chessboardfont.com)
-- [Download the font](https://chessboardfont.com/chess.ttf)
+- [Download the font](https://chessboardfont.com/chess.zip)
 
 ## Highlights
 

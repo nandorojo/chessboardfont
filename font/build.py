@@ -2,6 +2,7 @@
 import pathlib
 import shutil
 import sys
+import zipfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 
@@ -169,6 +170,15 @@ def build(plies=PLIES):
     return fb.font, m
 
 
+def pack(web):
+    """The download: both font files in one zip."""
+    with zipfile.ZipFile(web / "chess.zip", "w") as z:
+        for f in ("chess.ttf", "chess.woff2"):
+            info = zipfile.ZipInfo(f)  # a fixed date, so the same font gives the same zip
+            info.external_attr = 0o644 << 16
+            z.writestr(info, (web / f).read_bytes(), zipfile.ZIP_DEFLATED)
+
+
 if __name__ == "__main__":
     font, m = build()
     out = ROOT / "dist"
@@ -178,6 +188,7 @@ if __name__ == "__main__":
     font.save(out / "chess.woff2")
     for f in ("chess.ttf", "chess.woff2"):  # the playground is self-contained
         shutil.copy(out / f, ROOT / "web" / f)
+    pack(ROOT / "web")
     for k, v in m.gsub.stats.items():
         print("%-20s %d" % (k, v))
     for f in ("chess.ttf", "chess.woff2"):

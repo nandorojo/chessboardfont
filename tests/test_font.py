@@ -2,6 +2,7 @@
 with python-chess, which acts as the referee."""
 import io
 import random
+import zipfile
 
 import chess
 import chess.pgn
@@ -155,3 +156,10 @@ def test_playground_examples(font):
         game = chess.pgn.read_game(io.StringIO(text))
         assert not game.errors, text
         assert font.board(text) == expand(game.end().board().board_fen()), text
+
+
+def test_download_zip_matches_the_font():
+    with zipfile.ZipFile(ROOT / "web" / "chess.zip") as z:
+        assert sorted(z.namelist()) == ["chess.ttf", "chess.woff2"]
+        for f in z.namelist():
+            assert z.read(f) == (ROOT / "web" / f).read_bytes()
