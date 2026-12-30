@@ -46,6 +46,8 @@ code,textarea,pre,.asText{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospa
 }
 /* This is the whole renderer. */
 #board{font-family:"chess.ttf";font-size:100cqw;line-height:1;white-space:pre;height:1em;overflow:hidden}
+/* The browser paints a selection behind the text, where the squares hide it. A line-through goes on top. */
+#board:not(.asText)::selection{background:none;text-decoration:line-through 1.4em #1a6dffa6}
 #board.asText{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:clamp(17px,4.4cqw,28px);line-height:1.5;white-space:pre-wrap;height:100cqw;overflow:auto;padding:1em;background:var(--soft)}
 
 .entry{scroll-margin-top:12px}
@@ -118,7 +120,7 @@ pre .c,pre mark.off,pre mark.off i{color:#646c76}
     <textarea id="moves" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="Like d4 d5 c4"></textarea></div>
   <div class="stage" id="stage"><div id="board" role="img" aria-label="Chessboard">1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O</div>
     <noscript><input class="nojs" value="1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O" aria-label="Type moves here" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus></noscript></div>
-  <div class="panel"><noscript><p>JavaScript is off. Click the board and type some moves.</p></noscript><label class="switch">Font enabled <input type="checkbox" role="switch" id="enabled" checked></label></div>
+  <div class="panel"><noscript><p>JavaScript is off. Click the board and type some moves.</p></noscript><p>Try to inspect element and select the board. It’s just text!</p><label class="switch">Font enabled <input type="checkbox" role="switch" id="enabled" checked></label></div>
   <div class="code">
     <h2>It’s just text in a font</h2>
     <p>The entire chess game is rendered in a font file. There is no JavaScript in the board. Disable JS to try it for yourself.</p>
@@ -249,7 +251,6 @@ $("next").onclick = () => step(1);
 
 moves.addEventListener("input", () => load(moves.value));
 new ResizeObserver(draw).observe($("stage"));
-$("stage").onclick = () => { if (!board.classList.contains("asText")) moves.focus() };
 $("enabled").onchange = e => { board.classList.toggle("asText", !e.target.checked); draw() };
 
 $("lines").onclick = e => {
@@ -276,24 +277,10 @@ view?.addEventListener("resize", () => {
   seen = view.height;
 });
 
+// JSFiddle takes prefilled code from a form post, which claude.ai blocks. fiddle.html does the post for both.
 $("fiddle").onclick = e => {
   const [, html, css] = $("css").textContent.match(/^(.*)\s*<style>\s*([^]*?)\s*<\/style>/);
-  if (window.claude?.use) { // claude.ai blocks form posts: copy the code and follow the link to an empty fiddle
-    const b = e.currentTarget;
-    navigator.clipboard.writeText($("css").textContent).then(
-      () => b.textContent = "Copied, paste it in the HTML box", () => b.textContent = "Use Copy code, then paste");
-    setTimeout(() => b.textContent = "Open in JSFiddle", 6000);
-    return;
-  }
-  e.preventDefault();
-  const form = document.createElement("form");
-  form.method = "post"; form.target = "_blank"; form.action = "https://jsfiddle.net/api/post/library/pure/";
-  for (const [name, value] of Object.entries({ title: "chess.ttf", html, css })) {
-    const field = document.createElement("textarea"); // an input would drop the line breaks
-    field.name = name; field.value = value; form.append(field);
-  }
-  form.hidden = true;
-  document.body.append(form); form.submit(); form.remove();
+  e.currentTarget.href = (window.claude?.use ? "https://chessboardfont.com/" : "") + "fiddle.html#" + new URLSearchParams({ html, css });
 };
 
 // On claude.ai, pages may not start downloads themselves and have to ask.

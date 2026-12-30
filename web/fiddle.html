@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Opening JSFiddle</title>
+<p>Opening JSFiddle…</p>
+<noscript>This needs JavaScript.</noscript>
+<!-- JSFiddle only takes prefilled code from a form post. This page turns a link (#html=…&css=…) into one. -->
+<form method="post" action="https://jsfiddle.net/api/post/library/pure/" hidden>
+  <input name="title" value="chess.ttf">
+  <textarea name="html"></textarea>
+  <textarea name="css"></textarea>
+</form>
+<script>
+const form = document.forms[0], code = new URLSearchParams(location.hash.slice(1));
+for (const name of ["html", "css"]) form.elements[name].value = code.get(name) || "";
+form.submit();
+</script>
+</html>
