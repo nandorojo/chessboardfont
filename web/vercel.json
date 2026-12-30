@@ -1,8 +1,26 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "chessboardfont.vercel.app"
+        }
+      ],
+      "destination": "https://chessboardfont.com/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(chess.ttf|chess.woff2)",
-      "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
     }
   ]
 }

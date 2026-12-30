@@ -2,15 +2,39 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>chess.ttf: a chess board embedded in a font</title>
-<meta name="claude:search" content="Homepage and playground for chess.ttf, a color font that turns typed chess moves (PGN or SAN) into a full chessboard using only OpenType glyph substitution. Download the font, type or paste a game, switch the font off to see the plain text. Beige and blue board, black and white pieces. Also: chess font, PGN viewer, ligature font.">
-<meta name="description" content="A chess board embedded entirely in a font family. Type PGN moves and the font draws the position, with no JavaScript. Free playground and font download.">
-<meta property="og:title" content="chess.ttf">
-<meta property="og:description" content="A chess board embedded entirely in a font family.">
+<title>chess.ttf: a chessboard font that plays your moves</title>
+<meta name="description" content="A chess board embedded entirely in a font family. Type moves like e4 e5 Nf3 and the font draws the position, with no JavaScript. Free download for the web.">
+<link rel="canonical" href="https://chessboardfont.com/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Fernando Rojo">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="chess.ttf">
+<meta property="og:url" content="https://chessboardfont.com/">
+<meta property="og:title" content="chess.ttf: a chessboard font that plays your moves">
+<meta property="og:description" content="A chess board embedded entirely in a font family. Type moves and the font draws the position.">
 <meta property="og:image" content="https://chessboardfont.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="A chess board with white and black pieces, drawn by the chess.ttf font from the text e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@fernandorojo">
+<meta name="twitter:creator" content="@fernandorojo">
+<meta name="twitter:title" content="chess.ttf: a chessboard font that plays your moves">
+<meta name="twitter:description" content="A chess board embedded entirely in a font family. Type moves and the font draws the position.">
+<meta name="twitter:image" content="https://chessboardfont.com/og.png">
+<meta name="twitter:image:alt" content="A chess board with white and black pieces, drawn by the chess.ttf font from the text e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://chessboardfont.com/#site","url":"https://chessboardfont.com/","name":"chess.ttf","alternateName":["chessboard font","chessboardfont.com"],"inLanguage":"en"},{"@type":"SoftwareApplication","name":"chess.ttf","url":"https://chessboardfont.com/","description":"A chess board embedded entirely in a font family. Type moves like e4 e5 Nf3 and the font draws the position, with no JavaScript. Free download for the web.","image":"https://chessboardfont.com/og.png","downloadUrl":"https://chessboardfont.com/chess.ttf","applicationCategory":"DesignApplication","applicationSubCategory":"Font","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Fernando Rojo","url":"https://x.com/fernandorojo"},"isPartOf":{"@id":"https://chessboardfont.com/#site"}}]}</script>
+<meta name="claude:search" content="Homepage and playground for chess.ttf, a color font that turns typed chess moves (PGN or SAN) into a full chessboard using only OpenType glyph substitution. Download the font, type or paste a game, switch the font off to see the plain text. Beige and blue board, black and white pieces. Also: chess font, PGN viewer, ligature font.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="chess.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;500;600;700&display=swap">
 <style>
 @font-face{font-family:"chess.ttf";src:url(chess.woff2) format("woff2");font-display:block}
@@ -37,11 +61,12 @@ code,textarea,pre,.asText{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospa
 .play{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);padding-top:clamp(24px,3.4vw,40px)}
 .stage{container-type:inline-size;cursor:text;justify-self:center;width:min(100%,max(200px,calc(var(--view,100svh) - 150px)))}
 @media(min-width:760px){
- .play{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:16px 36px}
+ .play{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto auto;gap:16px 36px}
  .stage{grid-area:1/1/3/2;width:clamp(320px,calc(100svh - 330px),480px)}
  .entry,.panel{grid-column:2}
  .panel{grid-row:2;align-content:start}
- .code{grid-area:3/1/4/3;margin-top:20px}
+ .hint{grid-area:3/1/4/2;width:0;min-width:100%;margin-top:-6px}
+ .code{grid-area:4/1/5/3;margin-top:20px}
  .play textarea{height:220px}
 }
 /* This is the whole renderer. */
@@ -125,7 +150,8 @@ pre .c,pre mark.off,pre mark.off i{color:#646c76}
     <textarea id="moves" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="Like d4 d5 c4"></textarea></div>
   <div class="stage" id="stage"><div id="board" role="img" aria-label="Chessboard">e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O</div>
     <noscript><input class="nojs" value="e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O" aria-label="Type moves here" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus></noscript></div>
-  <div class="panel"><noscript><p>JavaScript is off. Click the board and type some moves.</p></noscript><p>Try to inspect element and select the board. It’s just text!</p><label class="switch">Font enabled <input type="checkbox" role="switch" id="enabled" checked></label>
+  <p class="hint">Try to inspect element and select the board. It’s just text!</p>
+  <div class="panel"><noscript><p>JavaScript is off. Click the board and type some moves.</p></noscript><label class="switch">Font enabled <input type="checkbox" role="switch" id="enabled" checked></label>
     <code class="rule" aria-hidden="true"><s>/* </s><i>font-family</i>: <b>"chess.ttf"</b>;<s> */</s></code></div>
   <div class="code">
     <h2>It’s just text in a font</h2>
