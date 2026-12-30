@@ -121,15 +121,16 @@ dd{margin:0}
 @media(max-width:480px){dl div{grid-template-columns:minmax(0,1fr)}}
 .styles{border-top:2px solid var(--ink)}
 details{border-bottom:1px solid rgba(21,23,28,.25)}
-summary{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 12px;gap:4px 16px;padding:10px 4px 10px 0;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}
+summary{display:grid;grid-template-columns:300px minmax(0,1fr) 12px;gap:4px 16px;padding:12px 4px 12px 0;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}
 summary::-webkit-details-marker{display:none}
 summary code{font-size:15px;line-height:1.7}
 summary::after{content:"";width:9px;height:9px;margin-top:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
 details[open] summary::after{transform:translateY(5px) rotate(225deg)}
 @media(hover:hover){summary:hover span{text-decoration:underline;text-underline-offset:3px}}
 details>div{display:flex;flex-wrap:wrap;gap:14px;align-items:start;padding:4px 0 16px}
-details pre{flex:1 1 300px;margin:0;font-size:14px}
-details .mini{font:120px/1 "chess.ttf";width:1em;height:1em;overflow:hidden;white-space:nowrap}
+details pre{flex:1 1 300px;margin:0}
+.custom{padding-top:0}
+details .mini{font:168px/1 "chess.ttf";width:1em;height:1em;overflow:hidden;white-space:nowrap}
 details .last{font-feature-settings:"ss01"}details .flip{font-feature-settings:"ss02"}
 @font-palette-values --green{font-family:"chess.ttf";override-colors:0 #eeeed2,1 #769656}
 details .green{font-palette:--green}
@@ -139,7 +140,7 @@ details .green{font-palette:--green}
  details::details-content{height:0;overflow:clip;transition:height .2s,content-visibility .2s allow-discrete}
  details[open]::details-content{height:auto}
 }
-@media(max-width:480px){summary{grid-template-columns:minmax(0,1fr) 12px}summary code,summary span{grid-column:1}summary::after{grid-area:1/2}}
+@media(max-width:600px){summary{grid-template-columns:minmax(0,1fr) 12px}summary code,summary span{grid-column:1}summary::after{grid-area:1/2}}
 .code h2{font-size:clamp(22px,2.6vw,28px);margin:10px 0 8px}
 .code p{margin-bottom:16px}
 pre{margin:0 0 14px;padding:14px 16px;background:var(--soft);color:#24292e;font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -189,18 +190,52 @@ pre .c,pre mark.off,pre mark.off i{color:#646c76}
 <mark id="codeFont">  <span id="codeOpen"></span><i>font</i>: <i id="codeSize">400</i><i class="k">px</i>/<i>1</i> <i class="s">"chess.ttf"</i>;<span id="codeClose"></span>
 </mark>  <i>white-space</i>: <i>nowrap</i>;
 }
-
-<i class="c">/* Optional: your own colors */</i>
-<i class="k">@font-palette-values</i> --mine {
-  <i>font-family</i>: <i class="s">"chess.ttf"</i>;
-  <i>override-colors</i>:
-    <i>0</i> <i>#efe3cb</i>, <i>1</i> <i>#5f8dbf</i>, <i class="c">/* light, dark squares */</i>
-    <i>2</i> <i>#ffffff</i>, <i>3</i> <i>#15171c</i>, <i class="c">/* white pieces, outline */</i>
-    <i>4</i> <i>#15171c</i>, <i>5</i> <i>#f3eee3</i>; <i class="c">/* black pieces, outline */</i>
-}
-<i class="f">.board</i> { <i>font-palette</i>: --mine; }
 &lt;/<i class="t">style</i>&gt;</pre>
     <div class="row"><button id="copy">Copy code</button><a class="btn" id="fiddle" href="https://jsfiddle.net/" target="_blank" rel="noopener">Open in JSFiddle</a></div>
+  </div>
+</section>
+
+<section class="band custom">
+  <h2>Customize the font with CSS</h2>
+  <div class="styles">
+    <details open>
+      <summary><code>font-palette</code><span>Your own square and piece colors</span></summary>
+      <div><pre><i class="k">@font-palette-values</i> --green {
+  <i>font-family</i>: <i class="s">"chess.ttf"</i>;
+  <i>override-colors</i>:
+    <i>0</i> <i>#eeeed2</i>, <i class="c">/* light squares */</i>
+    <i>1</i> <i>#769656</i>, <i class="c">/* dark squares */</i>
+    <i>2</i> <i>#ffffff</i>, <i class="c">/* white pieces */</i>
+    <i>3</i> <i>#15171c</i>, <i class="c">/* white outline */</i>
+    <i>4</i> <i>#15171c</i>, <i class="c">/* black pieces */</i>
+    <i>5</i> <i>#f3eee3</i>; <i class="c">/* black outline */</i>
+}
+<i class="f">.board</i> {
+  <i>font-palette</i>: --green;
+}</pre><span class="mini green" aria-hidden="true">e4 e5 Nf3</span></div>
+    </details>
+    <details>
+      <summary><code>font-size: 400px</code><span>A board 400px wide</span></summary>
+      <div><pre><i class="f">.board</i> {
+  <i>font-size</i>: <i>400</i><i class="k">px</i>;
+  <i>line-height</i>: <i>1</i>;
+  <i>white-space</i>: <i>nowrap</i>;
+}</pre></div>
+    </details>
+    <details>
+      <summary><code>font-feature-settings: "ss01"</code><span>Tint the last move</span></summary>
+      <div><pre><i class="f">.board</i> {
+  <i>font-feature-settings</i>: <i class="s">"ss01"</i>;
+}</pre><span class="mini last" aria-hidden="true">e4 e5 Nf3</span></div>
+    </details>
+    <details>
+      <summary><code>font-feature-settings: "ss02"</code><span>Black at the bottom</span></summary>
+      <div><pre><i class="f">.board</i> {
+  <i>font-feature-settings</i>: <i class="s">"ss02"</i>;
+}
+
+<i class="c">/* Both: "ss01", "ss02" */</i></pre><span class="mini flip" aria-hidden="true">e4 e5 Nf3</span></div>
+    </details>
   </div>
 </section>
 
@@ -239,43 +274,6 @@ pre .c,pre mark.off,pre mark.off i{color:#646c76}
     <h2>How it works</h2>
     <p>Fonts can swap glyphs depending on their neighboring characters. That is how “fi” becomes one shape. chess.ttf swaps your first character for 64 glyphs (one for each square) and uses the same kind of rule to play each move on them.</p>
     <p>It does this for up to 200 moves per player. The whole font is 59 KB.</p>
-    <h2 style="margin-top:36px">Style it</h2>
-    <div class="styles">
-      <details>
-        <summary><code>font-size: 400px</code><span>A board 400px wide</span></summary>
-        <div><pre><i class="f">.board</i> {
-  <i>font-size</i>: <i>400</i><i class="k">px</i>;
-  <i>line-height</i>: <i>1</i>;
-  <i>white-space</i>: <i>nowrap</i>;
-}</pre></div>
-      </details>
-      <details>
-        <summary><code>font-feature-settings: "ss01"</code><span>Tint the last move</span></summary>
-        <div><pre><i class="f">.board</i> {
-  <i>font-feature-settings</i>: <i class="s">"ss01"</i>;
-}</pre><span class="mini last" aria-hidden="true">e4 e5 Nf3</span></div>
-      </details>
-      <details>
-        <summary><code>font-feature-settings: "ss02"</code><span>Black at the bottom</span></summary>
-        <div><pre><i class="f">.board</i> {
-  <i>font-feature-settings</i>: <i class="s">"ss02"</i>;
-}
-
-<i class="c">/* Both: "ss01", "ss02" */</i></pre><span class="mini flip" aria-hidden="true">e4 e5 Nf3</span></div>
-      </details>
-      <details>
-        <summary><code>font-palette</code><span>Your own square and piece colors</span></summary>
-        <div><pre><i class="k">@font-palette-values</i> --green {
-  <i>font-family</i>: <i class="s">"chess.ttf"</i>;
-  <i>override-colors</i>:
-    <i>0</i> <i>#eeeed2</i>, <i class="c">/* light */</i>
-    <i>1</i> <i>#769656</i>; <i class="c">/* dark */</i>
-}
-<i class="f">.board</i> {
-  <i>font-palette</i>: --green;
-}</pre><span class="mini green" aria-hidden="true">e4 e5 Nf3</span></div>
-      </details>
-    </div>
   </div>
 </section>
 
