@@ -52,6 +52,11 @@ code,textarea,pre,.asText{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospa
 
 .entry{scroll-margin-top:12px}
 label{font-weight:500}
+/* The same switch comments the line in and out. */
+.rule{display:block;font-size:16px;white-space:pre;color:#24292e}
+.rule i{font-style:normal;color:#005cc5}.rule b{font-weight:400;color:#032f62}.rule s{text-decoration:none;display:none}
+.play:has(#enabled:not(:checked)) .rule *{color:#646c76;display:inline}
+.play:has(#enabled:not(:checked)) .rule{color:#646c76}
 .switch{display:inline-flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
 .switch input{appearance:none;-webkit-appearance:none;margin:0;width:50px;height:30px;border-radius:15px;background:#a9b0b9;cursor:pointer;transition:background .15s}
 .switch input::before{content:"";display:block;width:24px;height:24px;margin:3px;border-radius:50%;background:#fff;transition:transform .15s}
@@ -118,13 +123,14 @@ pre .c,pre mark.off,pre mark.off i{color:#646c76}
       <button id="prev" aria-label="Delete the last move" title="Delete the last move"><svg viewBox="0 0 20 20"><path d="M17 10H4M9 4.5 3.5 10 9 15.5"/></svg></button>
       <button id="next" aria-label="Type it again" title="Type it again"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 4.5l5.5 5.5-5.5 5.5"/></svg></button></div>
     <textarea id="moves" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="Like d4 d5 c4"></textarea></div>
-  <div class="stage" id="stage"><div id="board" role="img" aria-label="Chessboard">1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O</div>
-    <noscript><input class="nojs" value="1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O" aria-label="Type moves here" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus></noscript></div>
-  <div class="panel"><noscript><p>JavaScript is off. Click the board and type some moves.</p></noscript><p>Try to inspect element and select the board. It’s just text!</p><label class="switch">Font enabled <input type="checkbox" role="switch" id="enabled" checked></label></div>
+  <div class="stage" id="stage"><div id="board" role="img" aria-label="Chessboard">e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O</div>
+    <noscript><input class="nojs" value="e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O" aria-label="Type moves here" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus></noscript></div>
+  <div class="panel"><noscript><p>JavaScript is off. Click the board and type some moves.</p></noscript><p>Try to inspect element and select the board. It’s just text!</p><label class="switch">Font enabled <input type="checkbox" role="switch" id="enabled" checked></label>
+    <code class="rule" aria-hidden="true"><s>/* </s><i>font-family</i>: <b>"chess.ttf"</b>;<s> */</s></code></div>
   <div class="code">
     <h2>It’s just text in a font</h2>
     <p>The entire chess game is rendered in a font file. There is no JavaScript in the board. Disable JS to try it for yourself.</p>
-    <pre id="css">&lt;<i class="t">div</i> <i class="f">class</i>=<i class="s">"board"</i>&gt;<span id="codeMoves">1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O</span>&lt;/<i class="t">div</i>&gt;
+    <pre id="css">&lt;<i class="t">div</i> <i class="f">class</i>=<i class="s">"board"</i>&gt;<span id="codeMoves">e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O</span>&lt;/<i class="t">div</i>&gt;
 
 &lt;<i class="t">style</i>&gt;
 <i class="k">@font-face</i> {
@@ -153,8 +159,8 @@ pre .c,pre mark.off,pre mark.off i{color:#646c76}
 <section class="band black">
   <h2>Each board here is one line of text</h2>
   <div class="lines" id="lines">
-    <button><span class="mini"><span aria-hidden="true">1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8#</span></span><b>Opera Game</b><code>1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. <span>O-O-O</span> Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8#</code></button>
-    <button><span class="mini"><span aria-hidden="true">1. e4 e5 2. f4 exf4 3. Bc4 Qh4+ 4. Kf1 b5 5. Bxb5 Nf6 6. Nf3 Qh6 7. d3 Nh5 8. Nh4 Qg5 9. Nf5 c6 10. g4 Nf6 11. Rg1 cxb5 12. h4 Qg6 13. h5 Qg5 14. Qf3 Ng8 15. Bxf4 Qf6 16. Nc3 Bc5 17. Nd5 Qxb2 18. Bd6 Bxg1 19. e5 Qxa1+ 20. Ke2 Na6 21. Nxg7+ Kd8 22. Qf6+ Nxf6 23. Be7#</span></span><b>Immortal Game</b><code>1. e4 e5 2. f4 exf4 3. Bc4 Qh4+ 4. Kf1 b5 5. Bxb5 Nf6 6. Nf3 Qh6 7. d3 Nh5 8. Nh4 Qg5 9. Nf5 c6 10. g4 Nf6 11. Rg1 cxb5 12. h4 Qg6 13. h5 Qg5 14. Qf3 Ng8 15. Bxf4 Qf6 16. Nc3 Bc5 17. Nd5 Qxb2 18. Bd6 Bxg1 19. e5 Qxa1+ 20. Ke2 Na6 21. Nxg7+ Kd8 22. Qf6+ Nxf6 23. Be7#</code></button>
+    <button><span class="mini"><span aria-hidden="true">e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#</span></span><b>Opera Game</b><code>e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 <span>O-O-O</span> Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#</code></button>
+    <button><span class="mini"><span aria-hidden="true">e4 e5 f4 exf4 Bc4 Qh4+ Kf1 b5 Bxb5 Nf6 Nf3 Qh6 d3 Nh5 Nh4 Qg5 Nf5 c6 g4 Nf6 Rg1 cxb5 h4 Qg6 h5 Qg5 Qf3 Ng8 Bxf4 Qf6 Nc3 Bc5 Nd5 Qxb2 Bd6 Bxg1 e5 Qxa1+ Ke2 Na6 Nxg7+ Kd8 Qf6+ Nxf6 Be7#</span></span><b>Immortal Game</b><code>e4 e5 f4 exf4 Bc4 Qh4+ Kf1 b5 Bxb5 Nf6 Nf3 Qh6 d3 Nh5 Nh4 Qg5 Nf5 c6 g4 Nf6 Rg1 cxb5 h4 Qg6 h5 Qg5 Qf3 Ng8 Bxf4 Qf6 Nc3 Bc5 Nd5 Qxb2 Bd6 Bxg1 e5 Qxa1+ Ke2 Na6 Nxg7+ Kd8 Qf6+ Nxf6 Be7#</code></button>
     <button><span class="mini"><span aria-hidden="true">d4 d5 c4</span></span><b>Queen’s Gambit</b><code>d4 d5 c4</code></button>
     <button><span class="mini"><span aria-hidden="true">e4 e5 Nf3 Nc6 Bb5</span></span><b>Ruy Lopez</b><code>e4 e5 Nf3 Nc6 Bb5</code></button>
     <button><span class="mini"><span aria-hidden="true">e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6</span></span><b>Sicilian Najdorf</b><code>e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6</code></button>
@@ -170,7 +176,7 @@ pre .c,pre mark.off,pre mark.off i{color:#646c76}
   <div>
     <h2>Supported formats</h2>
     <dl>
-      <div><dt>1. e4 e5 2. Nf3</dt><dd>PGN, with or without the numbers</dd></div>
+      <div><dt>e4 e5 Nf3</dt><dd>PGN. Numbers like 1. e4 are fine too</dd></div>
       <div><dt>d4d5c4dxc4</dt><dd>No spaces needed</dd></div>
       <div><dt>e2e4 e7e5</dt><dd>From and to squares</dd></div>
       <div><dt>Nbd2, R1e2, Qh4e1</dt><dd>Which piece moves, when two could. Pinned pieces are ruled out, as PGN expects</dd></div>
@@ -232,7 +238,7 @@ function draw() {
   $("codeFont").classList.toggle("off", off);
   $("prev").disabled = !text;
   $("next").disabled = moves.value === full;
-  store.set("chessfont:moves", full);
+  store.set("chess.ttf:moves", full);
 }
 function load(text) {
   full = text;
@@ -293,7 +299,7 @@ if (window.claude?.use) for (const a of document.querySelectorAll("a[download]")
     await downloads.save({ filename: file, data: await (await fetch(file)).blob() });
   } catch { a.textContent = "Not downloaded"; setTimeout(() => a.textContent = label, 2500) }
 });
-load(store.get("chessfont:moves") || "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O");
+load(store.get("chess.ttf:moves") || "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O");
 }
 </script>
 </body>

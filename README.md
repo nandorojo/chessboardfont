@@ -3,7 +3,7 @@
 A chess board embedded entirely in a font family.
 
 ```html
-<div class="board">1. e4 e5 2. Nf3 Nc6 3. Bb5</div>
+<div class="board">e4 e5 Nf3 Nc6 Bb5</div>
 ```
 
 ## Playground & Download
@@ -24,7 +24,7 @@ A chess board embedded entirely in a font family.
 ## Usage
 
 ```html
-<div class="board">1. e4 e5 2. Nf3 Nc6 3. Bb5</div>
+<div class="board">e4 e5 Nf3 Nc6 Bb5</div>
 
 <style>
   @font-face {
@@ -83,8 +83,8 @@ To use both, set `"ss01", "ss02"`.
 ## Supported formats
 
 ```
-1. e4 e5 2. Nf3     PGN
-e4 e5 Nf3           no numbers
+e4 e5 Nf3           PGN
+1. e4 e5 2. Nf3     numbers are fine too
 d4d5c4dxc4          no spaces
 e2e4 e7e5           from and to squares
 Nbd2, R1e2          when two pieces can get there
