@@ -50,6 +50,9 @@ h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:600;letter-spaci
 p{margin:0;max-width:62ch}
 a{color:inherit;text-underline-offset:3px}
 code,textarea,pre,.asText{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+/* Lowercase everywhere except moves and code, where Bb5 and bb5 are different things. */
+body,button{text-transform:lowercase}
+code,textarea,pre,dt,#board,.mini,.nojs{text-transform:none}
 
 .hero{padding-bottom:0}
 .hero p{margin:12px 0 22px;font-size:clamp(19px,2.4vw,22px);line-height:1.4}
@@ -242,7 +245,7 @@ pre .c,pre mark.off,pre mark.off i{color:#646c76}
 </section>
 
 <section class="band black">
-  <h2>Each board here is one line of text</h2>
+  <h2>Full games rendered as text</h2>
   <div class="lines" id="lines">
     <button><span class="mini"><span aria-hidden="true">e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#</span></span><b>Opera Game</b><code>e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 <span>O-O-O</span> Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#</code></button>
     <button><span class="mini"><span aria-hidden="true">e4 e5 f4 exf4 Bc4 Qh4+ Kf1 b5 Bxb5 Nf6 Nf3 Qh6 d3 Nh5 Nh4 Qg5 Nf5 c6 g4 Nf6 Rg1 cxb5 h4 Qg6 h5 Qg5 Qf3 Ng8 Bxf4 Qf6 Nc3 Bc5 Nd5 Qxb2 Bd6 Bxg1 e5 Qxa1+ Ke2 Na6 Nxg7+ Kd8 Qf6+ Nxf6 Be7#</span></span><b>Immortal Game</b><code>e4 e5 f4 exf4 Bc4 Qh4+ Kf1 b5 Bxb5 Nf6 Nf3 Qh6 d3 Nh5 Nh4 Qg5 Nf5 c6 g4 Nf6 Rg1 cxb5 h4 Qg6 h5 Qg5 Qf3 Ng8 Bxf4 Qf6 Nc3 Bc5 Nd5 Qxb2 Bd6 Bxg1 e5 Qxa1+ Ke2 Na6 Nxg7+ Kd8 Qf6+ Nxf6 Be7#</code></button>
