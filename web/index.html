@@ -141,7 +141,9 @@ details .green{font-palette:--green}
  details[open]::details-content{height:auto}
 }
 @media(max-width:600px){summary{grid-template-columns:minmax(0,1fr) 12px}summary code,summary span{grid-column:1}summary::after{grid-area:1/2}}
-.code h2{font-size:clamp(22px,2.6vw,28px);margin:10px 0 8px}
+.code h2,.custom h2{font-size:clamp(22px,2.6vw,28px)}
+.code h2{margin:10px 0 8px}
+.custom h2{margin:0 0 14px}
 .code p{margin-bottom:16px}
 pre{margin:0 0 14px;padding:14px 16px;background:var(--soft);color:#24292e;font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
 /* Tokens colored once with Shiki (github-light) and pasted into the page. */
