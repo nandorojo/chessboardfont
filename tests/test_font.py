@@ -7,6 +7,7 @@ import zipfile
 import chess
 import chess.pgn
 import pytest
+from fontTools.ttLib import TTFont
 
 from shape import ROOT, Machine, Shaper, expand
 from build import PLIES
@@ -156,6 +157,17 @@ def test_playground_examples(font):
         game = chess.pgn.read_game(io.StringIO(text))
         assert not game.errors, text
         assert font.board(text) == expand(game.end().board().board_fen()), text
+
+
+def test_page_colors_match_the_font():
+    """The page lists every color so it can be edited there. They start as the font's own."""
+    import re
+    page = (ROOT / "web" / "index.html").read_text()
+    listed = re.search(r"--board \{.*?override-colors:(.*?);", page, re.S)[1]
+    listed = dict(re.findall(r"(\d) (#\w+)", listed))
+    colors = TTFont(ROOT / "web" / "chess.ttf")["CPAL"].palettes[0]
+    assert listed == {str(i): "#%02x%02x%02x" % (c.red, c.green, c.blue) + ("" if c.alpha == 255 else "%02x" % c.alpha)
+                      for i, c in enumerate(colors)}
 
 
 def test_download_zip_matches_the_font():

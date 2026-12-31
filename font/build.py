@@ -23,7 +23,7 @@ UPM = CELL * 8  # the board is exactly 1em square
 DESCENT = 256
 
 LIGHT, DARK, WHITE, WHITE_LINE, BLACK, BLACK_LINE, LAST_MOVE = range(7)
-PALETTE = ["#EFE3CB", "#5F8DBF", "#FFFFFF", "#15171C", "#15171C", "#F3EEE3",
+PALETTE = ["#F4EFE4", "#4377C6", "#FFFFFF", "#15171C", "#15171C", "#F3EEE3",
            "#FFC83DA6"]
 
 

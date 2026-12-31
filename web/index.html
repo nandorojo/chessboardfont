@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://chessboardfont.com/">
 <meta property="og:title" content="chess.ttf: a chessboard font that plays your moves">
 <meta property="og:description" content="A chess board embedded entirely in a font family. Type moves and the font draws the position.">
-<meta property="og:image" content="https://chessboardfont.com/og.png">
+<meta property="og:image" content="https://chessboardfont.com/og.png?v=2">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
@@ -27,9 +27,9 @@
 <meta name="twitter:creator" content="@fernandorojo">
 <meta name="twitter:title" content="chess.ttf: a chessboard font that plays your moves">
 <meta name="twitter:description" content="A chess board embedded entirely in a font family. Type moves and the font draws the position.">
-<meta name="twitter:image" content="https://chessboardfont.com/og.png">
+<meta name="twitter:image" content="https://chessboardfont.com/og.png?v=2">
 <meta name="twitter:image:alt" content="A chess board with white and black pieces, drawn by the chess.ttf font from the text e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://chessboardfont.com/#site","url":"https://chessboardfont.com/","name":"chess.ttf","alternateName":["chessboard font","chessboardfont.com"],"inLanguage":"en"},{"@type":"SoftwareApplication","name":"chess.ttf","url":"https://chessboardfont.com/","description":"A chess board embedded entirely in a font family. Type moves like e4 e5 Nf3 and the font draws the position, with no JavaScript. Free download for the web.","image":"https://chessboardfont.com/og.png","downloadUrl":"https://chessboardfont.com/chess.ttf","applicationCategory":"DesignApplication","applicationSubCategory":"Font","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Fernando Rojo","url":"https://x.com/fernandorojo"},"isPartOf":{"@id":"https://chessboardfont.com/#site"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://chessboardfont.com/#site","url":"https://chessboardfont.com/","name":"chess.ttf","alternateName":["chessboard font","chessboardfont.com"],"inLanguage":"en"},{"@type":"SoftwareApplication","name":"chess.ttf","url":"https://chessboardfont.com/","description":"A chess board embedded entirely in a font family. Type moves like e4 e5 Nf3 and the font draws the position, with no JavaScript. Free download for the web.","image":"https://chessboardfont.com/og.png?v=2","downloadUrl":"https://chessboardfont.com/chess.ttf","applicationCategory":"DesignApplication","applicationSubCategory":"Font","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Fernando Rojo","url":"https://x.com/fernandorojo"},"isPartOf":{"@id":"https://chessboardfont.com/#site"}}]}</script>
 <meta name="claude:search" content="Homepage and playground for chess.ttf, a color font that turns typed chess moves (PGN or SAN) into a full chessboard using only OpenType glyph substitution. Download the font, type or paste a game, switch the font off to see the plain text. Beige and blue board, black and white pieces. Also: chess font, PGN viewer, ligature font.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="chess.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,7 +38,7 @@
 @font-face{font-family:Jost;src:url(jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"IBM Plex Mono";src:url(plex-mono.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"chess.ttf";src:url(chess.woff2) format("woff2");font-display:block}
-:root{--beige:#efe3cb;--soft:#f5f7fa;--blue:#5f8dbf;--ink:#15171c}
+:root{--soft:#f5f7fa;--blue:#4377c6;--ink:#15171c}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
@@ -72,6 +72,19 @@ code,textarea,pre,dt,#board,.mini,.nojs{text-transform:none}
  .code{grid-area:4/1/5/3;margin-top:20px}
  .play textarea{height:220px}
 }
+/* Every color on every board. Change one here, or in your dev tools, and the boards repaint. */
+@font-palette-values --board {
+  font-family: "chess.ttf";
+  override-colors:
+    0 #f4efe4, /* light squares */
+    1 #4377c6, /* dark squares */
+    2 #ffffff, /* white pieces */
+    3 #15171c, /* white outline */
+    4 #15171c, /* black pieces */
+    5 #f3eee3, /* black outline */
+    6 #ffc83da6; /* last move */
+}
+#board,.mini,.lines .mini span{font-palette:--board}
 /* This is the whole renderer. */
 #board{font-family:"chess.ttf";font-size:100cqw;line-height:1;white-space:pre;height:1em;overflow:hidden}
 /* The browser paints a selection behind the text, where the squares hide it. A line-through goes on top. */
