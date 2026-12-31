@@ -4,6 +4,17 @@ A chess board embedded entirely in a font family.
 
 ```html
 <div class="board">e4 e5 Nf3 Nc6 Bb5</div>
+
+<style>
+  @font-face {
+    font-family: "chess.ttf";
+    src: url(https://chessboardfont.com/chess.ttf);
+  }
+  .board {
+    font: 400px/1 "chess.ttf"; /* the board is 400px wide */
+    white-space: nowrap;
+  }
+</style>
 ```
 
 ## Playground & Download
@@ -22,21 +33,6 @@ A chess board embedded entirely in a font family.
 - 59 KB (`woff2`)
 
 ## Usage
-
-```html
-<div class="board">e4 e5 Nf3 Nc6 Bb5</div>
-
-<style>
-  @font-face {
-    font-family: "chess.ttf";
-    src: url(https://chessboardfont.com/chess.ttf);
-  }
-  .board {
-    font: 400px/1 "chess.ttf"; /* the board is 400px wide */
-    white-space: nowrap;
-  }
-</style>
-```
 
 Each line of text is its own board, so keep your game on one line.
 
@@ -102,9 +98,9 @@ side.
 
 ## How it works
 
-Fonts can swap glyphs depending on their neighboring characters. That is how `fi`
-becomes one shape. `chess.ttf` swaps your first character for 64 glyphs (one for
-each square) and uses the same kind of rule to play each move on them.
+Fonts can swap what you type for a different shape. Coding fonts do it to turn `=>`
+into an arrow. `chess.ttf` does it to turn your moves into a chessboard: the first
+character becomes the 64 squares, and each move swaps the squares that changed.
 
 The chess rules are in [`font/rules.py`](font/rules.py), and the pieces are in
 [`font/pieces.py`](font/pieces.py).
