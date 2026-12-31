@@ -1,4 +1,4 @@
-<a href="https://chessboardfont.com"><img src="web/og.png" alt="chess.ttf" /></a>
+<a href="https://chessboardfont.com"><img src="web/og.png" alt="chess.ttf" width="2400" height="1260" /></a>
 
 A chess board embedded entirely in a font family.
 
