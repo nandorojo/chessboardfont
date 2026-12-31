@@ -13,7 +13,18 @@
 </form>
 <script>
 const form = document.forms[0], code = new URLSearchParams(location.hash.slice(1));
-for (const name of ["html", "css"]) form.elements[name].value = code.get(name) || "";
+const start = { // for links with no code in them, like the one in the README
+  html: `<div class="board">e4 e5 Nf3 Nc6 Bb5</div>`,
+  css: `@font-face {
+  font-family: "chess.ttf";
+  src: url(https://chessboardfont.com/chess.ttf);
+}
+.board {
+  font: 400px/1 "chess.ttf"; /* the board is 400px wide */
+  white-space: nowrap;
+}`,
+};
+for (const name in start) form.elements[name].value = code.get(name) ?? start[name];
 form.submit();
 </script>
 </html>

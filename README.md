@@ -1,6 +1,11 @@
-<a href="https://chessboardfont.com"><img src="web/og.png" alt="chess.ttf" width="2400" height="1260" /></a>
+<a href="https://chessboardfont.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme-dark.png" />
+    <img src=".github/readme-light.png" alt="chess.ttf" width="2400" height="960" />
+  </picture>
+</a>
 
-A chess board embedded entirely in a font family.
+A full chess game embedded in a font.
 
 ```html
 <div class="board">e4 e5 Nf3 Nc6 Bb5</div>
@@ -20,6 +25,7 @@ A chess board embedded entirely in a font family.
 ## Playground & Download
 
 - [Playground](https://chessboardfont.com)
+- [Open in JSFiddle](https://chessboardfont.com/fiddle.html)
 - [Download the font](https://chessboardfont.com/chess.zip)
 
 ## Highlights

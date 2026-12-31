@@ -1,7 +1,7 @@
 {
   "name": "chess.ttf",
   "short_name": "chess.ttf",
-  "description": "A chess board embedded entirely in a font family. Type moves and the font draws the position.",
+  "description": "A full chess game embedded in a font. Type moves and the font draws the position.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#ffffff",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>chess.ttf: a chessboard font that plays your moves</title>
-<meta name="description" content="A chess board embedded entirely in a font family. Type moves like e4 e5 Nf3 and the font draws the position, with no JavaScript. Free download for the web.">
+<meta name="description" content="A full chess game embedded in a font. Type moves like e4 e5 Nf3 and the font draws the position, with no JavaScript. Free download.">
 <link rel="canonical" href="https://chessboardfont.com/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Fernando Rojo">
@@ -16,8 +16,8 @@
 <meta property="og:site_name" content="chess.ttf">
 <meta property="og:url" content="https://chessboardfont.com/">
 <meta property="og:title" content="chess.ttf: a chessboard font that plays your moves">
-<meta property="og:description" content="A chess board embedded entirely in a font family. Type moves and the font draws the position.">
-<meta property="og:image" content="https://chessboardfont.com/og.png?v=2">
+<meta property="og:description" content="A full chess game embedded in a font. Type moves and the font draws the position.">
+<meta property="og:image" content="https://chessboardfont.com/og.png?v=3">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
@@ -26,10 +26,10 @@
 <meta name="twitter:site" content="@fernandorojo">
 <meta name="twitter:creator" content="@fernandorojo">
 <meta name="twitter:title" content="chess.ttf: a chessboard font that plays your moves">
-<meta name="twitter:description" content="A chess board embedded entirely in a font family. Type moves and the font draws the position.">
-<meta name="twitter:image" content="https://chessboardfont.com/og.png?v=2">
+<meta name="twitter:description" content="A full chess game embedded in a font. Type moves and the font draws the position.">
+<meta name="twitter:image" content="https://chessboardfont.com/og.png?v=3">
 <meta name="twitter:image:alt" content="A chess board with white and black pieces, drawn by the chess.ttf font from the text e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://chessboardfont.com/#site","url":"https://chessboardfont.com/","name":"chess.ttf","alternateName":["chessboard font","chessboardfont.com"],"inLanguage":"en"},{"@type":"SoftwareApplication","name":"chess.ttf","url":"https://chessboardfont.com/","description":"A chess board embedded entirely in a font family. Type moves like e4 e5 Nf3 and the font draws the position, with no JavaScript. Free download for the web.","image":"https://chessboardfont.com/og.png?v=2","downloadUrl":"https://chessboardfont.com/chess.ttf","applicationCategory":"DesignApplication","applicationSubCategory":"Font","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Fernando Rojo","url":"https://x.com/fernandorojo"},"isPartOf":{"@id":"https://chessboardfont.com/#site"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://chessboardfont.com/#site","url":"https://chessboardfont.com/","name":"chess.ttf","alternateName":["chessboard font","chessboardfont.com"],"inLanguage":"en"},{"@type":"SoftwareApplication","name":"chess.ttf","url":"https://chessboardfont.com/","description":"A full chess game embedded in a font. Type moves like e4 e5 Nf3 and the font draws the position, with no JavaScript. Free download.","image":"https://chessboardfont.com/og.png?v=3","downloadUrl":"https://chessboardfont.com/chess.ttf","applicationCategory":"DesignApplication","applicationSubCategory":"Font","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Fernando Rojo","url":"https://x.com/fernandorojo"},"isPartOf":{"@id":"https://chessboardfont.com/#site"}}]}</script>
 <meta name="claude:search" content="Homepage and playground for chess.ttf, a color font that turns typed chess moves (PGN or SAN) into a full chessboard using only OpenType glyph substitution. Download the font, type or paste a game, switch the font off to see the plain text. Beige and blue board, black and white pieces. Also: chess font, PGN viewer, ligature font.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="chess.woff2" as="font" type="font/woff2" crossorigin>
@@ -45,7 +45,15 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:400 17px/1.5 Jost,Futura,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,56px);padding-inline:max(16px,calc((100vw - 960px)/2))}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.03em;margin:0}
+/* The title is typable too. While you do, a phone hides the rest so the board fits above the keyboard. */
+h1[contenteditable]{width:fit-content;max-width:100%}
+h1[contenteditable]::after{content:"";display:inline-block;width:3px;height:.96em;margin-left:.11em;vertical-align:-.16em;background:currentColor;animation:caret 1.06s steps(1) infinite}
+h1[contenteditable]:focus{width:100%;min-height:1.17em;margin-bottom:-.12em;padding-bottom:.12em;outline:0;text-transform:none;white-space:pre;overflow:auto hidden;scrollbar-width:none}
+h1[contenteditable]:focus::after{content:none}
+@keyframes caret{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){h1[contenteditable]::after{animation:none}}
+@media(max-width:759px){body:has(h1:focus) :is(.hero>:not(h1),.entry){display:none}}
 h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:600;letter-spacing:-.01em;margin:0 0 20px}
 p{margin:0;max-width:62ch}
 a{color:inherit;text-underline-offset:3px}
@@ -65,7 +73,7 @@ code,textarea,pre,dt,#board,.mini,.nojs{text-transform:none}
 .stage{container-type:inline-size;cursor:text;justify-self:center;width:min(100%,max(200px,calc(var(--view,100svh) - 150px)))}
 @media(min-width:760px){
  .play{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto auto;gap:16px 36px}
- .stage{grid-area:1/1/3/2;width:clamp(320px,calc(100svh - 330px),480px)}
+ .stage{grid-area:1/1/3/2;width:clamp(320px,calc(100svh - 354px),480px)}
  .entry,.panel{grid-column:2}
  .panel{grid-row:2;align-content:start}
  .hint{grid-area:3/1/4/2;width:0;min-width:100%;margin-top:-6px}
@@ -169,6 +177,8 @@ pre .t{color:#22863a}pre .k{color:#d73a49}pre .f{color:#6f42c1}pre .s{color:#032
 pre mark{display:block;margin:0 -16px;padding:0 16px;background:#dbe7f4;color:inherit}
 pre .c,pre mark.off,pre mark.off i{color:#646c76}
 .how p+p{margin-top:14px}
+.app h2{margin-bottom:8px}
+video{display:block;width:100%;height:auto;margin-top:20px;background:var(--soft)}
 </style>
 <noscript><style>
 /* Without JavaScript you type straight onto the board. */
@@ -181,7 +191,7 @@ pre .c,pre mark.off,pre mark.off i{color:#646c76}
 <main>
 <header class="band hero">
   <h1>chess.ttf</h1>
-  <p>A chess board embedded entirely in a font family. By <a href="https://x.com/fernandorojo" target="_blank" rel="noopener">@fernandorojo</a>.</p>
+  <p>A full chess game embedded in a font. By <a href="https://x.com/fernandorojo" target="_blank" rel="noopener">@fernandorojo</a>.</p>
   <div class="row"><a class="btn go" href="chess.zip" download>Download font</a><a class="btn" href="#playground">Try playground</a><a class="btn" href="https://github.com/nandorojo/chessboardfont" target="_blank" rel="noopener">GitHub</a></div>
 </header>
 
@@ -192,7 +202,7 @@ pre .c,pre mark.off,pre mark.off i{color:#646c76}
     <textarea id="moves" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="Like d4 d5 c4"></textarea></div>
   <div class="stage" id="stage"><div id="board" role="img" aria-label="Chessboard">e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O</div>
     <noscript><input class="nojs" value="e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O" aria-label="Type moves here" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus></noscript></div>
-  <p class="hint">Try to inspect element and select the board. It’s just text!</p>
+  <p class="hint">Try to inspect element and select the board. It’s just text! The board above works in software like Microsoft Word as a plain font.</p>
   <div class="panel"><noscript><p>JavaScript is off. Click the board and type some moves.</p></noscript><label class="switch">Font enabled <input type="checkbox" role="switch" id="enabled" checked></label>
     <code class="rule" aria-hidden="true"><s>/* </s><i>font-family</i>: <b>"chess.ttf"</b>;<s> */</s></code></div>
   <div class="code">
@@ -272,6 +282,12 @@ pre .c,pre mark.off,pre mark.off i{color:#646c76}
     <button><span class="mini"><span aria-hidden="true">f3 e5 g4 Qh4#</span></span><b>Fool’s mate</b><code>f3 e5 g4 Qh4#</code></button>
     <button><span class="mini"><span aria-hidden="true">e4 a6 e5 d5 exd6</span></span><b>En passant</b><code>e4 a6 e5 d5 exd6</code></button>
   </div>
+</section>
+
+<section class="band app">
+  <h2>Use it in other apps</h2>
+  <p>Open an app like Apple Keynote, select the font (after <a href="chess.zip" download>installing it</a>), and start typing. Watch as your chess game comes to life.</p>
+  <video id="keynote" src="keynote.mp4" poster="keynote.webp" width="1920" height="1228" aria-label="Screen recording of Keynote. The text d4 is set in chess.ttf and turns into a chessboard. Typing d5 moves a black pawn." controls muted loop playsinline preload="none"></video>
 </section>
 
 <section class="band two">
@@ -354,6 +370,40 @@ moves.addEventListener("input", () => load(moves.value));
 new ResizeObserver(draw).observe($("stage"));
 $("enabled").onchange = e => { board.classList.toggle("asText", !e.target.checked); draw() };
 
+// Click the title and it turns into moves. If you only look, your own game comes back.
+const title = document.querySelector("h1"), name = title.textContent;
+let line = "d4 d5", undo = null;
+const toEnd = () => { getSelection().selectAllChildren(title); getSelection().collapseToEnd() };
+try { title.contentEditable = "plaintext-only" } catch { title.contentEditable = "true" }
+for (const [k, v] of Object.entries({ tabindex: -1, spellcheck: false, autocapitalize: "off", autocorrect: "off", enterkeyhint: "done" })) title.setAttribute(k, v);
+title.onfocus = () => {
+  if (undo) return; // you were in another window
+  const game = full, shown = moves.value;
+  undo = () => { load(game); moves.value = shown; draw() };
+  title.textContent = line;
+  load(line);
+  setTimeout(toEnd); // after the click has placed its own cursor
+};
+title.oninput = () => {
+  const typed = title.innerText.replace(/\n$/, ""), text = typed.replace(/\s+/g, " ");
+  if (typed.includes("\n")) { title.textContent = text; toEnd() } // a pasted game stays on one line
+  line = text.trim() ? text : "d4 d5";
+  undo = () => {};
+  load(text);
+};
+title.onkeydown = e => {
+  if (e.key !== "Enter" && e.key !== "Escape") return;
+  e.preventDefault();
+  title.blur();
+  getSelection().removeAllRanges();
+};
+title.onblur = e => {
+  if (document.activeElement === title) return;
+  if (!e.relatedTarget?.closest(".play")) undo();
+  undo = null;
+  title.textContent = name;
+};
+
 $("lines").onclick = e => {
   const b = e.target.closest("button");
   if (!b) return;
@@ -366,6 +416,17 @@ $("copy").onclick = async e => {
   catch { getSelection().selectAllChildren($("css")); b.textContent = "Selected" }
   setTimeout(() => b.textContent = "Copy code", 1500);
 };
+
+// The recording plays while it is on screen, unless you paused it or prefer less motion.
+const video = $("keynote");
+let visible = false, paused = matchMedia("(prefers-reduced-motion:reduce)").matches;
+video.onpause = () => paused = visible;
+video.onplay = () => paused = false;
+new IntersectionObserver(([e]) => {
+  visible = e.isIntersecting;
+  if (!visible) video.pause();
+  else if (!paused) video.play().catch(() => {});
+}, { threshold: .4 }).observe(video);
 
 // Keep the board and the text box on screen together above a phone keyboard.
 const view = window.visualViewport;
