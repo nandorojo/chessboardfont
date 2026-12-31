@@ -1,9 +1,4 @@
-<a href="https://chessboardfont.com">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/readme-dark.png" />
-    <img src=".github/readme-light.png" alt="chess.ttf" width="2400" height="960" />
-  </picture>
-</a>
+<a href="https://chessboardfont.com"><img src=".github/readme.png" alt="chess.ttf" width="2400" height="960" /></a>
 
 A full chess game embedded in a font.
 
