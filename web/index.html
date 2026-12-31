@@ -38,7 +38,7 @@
 @font-face{font-family:Jost;src:url(jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"IBM Plex Mono";src:url(plex-mono.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"chess.ttf";src:url(chess.woff2) format("woff2");font-display:block}
-:root{--soft:#f5f7fa;--blue:#4377c6;--ink:#15171c}
+:root{--soft:#f5f7fa;--blue:#4377c6;--bright:#0a5cff;--ink:#15171c}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
@@ -65,7 +65,6 @@ code,textarea,pre,dt,#board,.mini,.nojs{text-transform:none}
 .hero{padding-bottom:0}
 .hero p{margin:12px 0 22px;font-size:clamp(19px,2.4vw,22px);line-height:1.4}
 .hero a.go{background:var(--ink);color:#fff}
-.hero a.go:hover{background:#3a3d45}
 
 /* The text box and the board are sized to share one screen, even when a phone
    keyboard takes half of it (--view is the height that is left). */
@@ -121,7 +120,7 @@ button,.btn,label{-webkit-user-select:none;user-select:none}
 .bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
 textarea{display:block;width:100%;margin-top:6px;height:80px;min-height:56px;resize:vertical;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);padding:12px 14px;font-size:17px;line-height:1.55}
 button,.btn{font:500 16px/1 Jost,Futura,system-ui,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:0;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-@media(hover:hover){button:hover,.btn:hover{background:rgba(21,23,28,.08)}}
+@media(hover:hover){:is(button,.btn):not(:disabled,.lines *):hover{border-color:var(--bright);color:var(--bright)}.hero a.go:hover{background:var(--bright);color:#fff}}
 
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
