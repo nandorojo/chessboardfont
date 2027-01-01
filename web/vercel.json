@@ -47,7 +47,7 @@
       ]
     },
     {
-      "source": "/(favicon.ico|favicon.svg|apple-touch-icon.png|icon-192.png|icon-512.png|og.png|keynote.mp4|keynote.webp|site.webmanifest)",
+      "source": "/(favicon.ico|favicon.svg|apple-touch-icon.png|icon-192.png|icon-512.png|og.png|keynote.mp4|keynote.webp|launch.mp4|launch.webp|site.webmanifest)",
       "headers": [
         {
           "key": "Cache-Control",

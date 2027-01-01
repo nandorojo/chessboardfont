@@ -53,7 +53,7 @@ h1[contenteditable]:focus{width:100%;min-height:1.17em;margin-bottom:-.12em;padd
 h1[contenteditable]:focus::after{content:none}
 @keyframes caret{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){h1[contenteditable]::after{animation:none}}
-@media(max-width:759px){body:has(h1:focus) :is(.hero>:not(h1),.entry){display:none}}
+@media(max-width:759px){body:has(h1:focus) :is(.hero>:not(h1),.play>h2,.entry){display:none}}
 h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:600;letter-spacing:-.01em;margin:0 0 20px}
 p{margin:0;max-width:62ch}
 a{color:inherit;text-underline-offset:3px}
@@ -68,16 +68,18 @@ code,textarea,pre,dt,#board,.mini,.nojs{text-transform:none}
 
 /* The text box and the board are sized to share one screen, even when a phone
    keyboard takes half of it (--view is the height that is left). */
-.play{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);padding-top:clamp(24px,3.4vw,40px)}
-.stage{container-type:inline-size;cursor:text;justify-self:center;width:min(100%,max(200px,calc(var(--view,100svh) - 150px)))}
+.play{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);padding-top:clamp(24px,2.6vw,30px)}
+.play>h2{font-size:22px;margin:0 0 -4px}
+.stage{container-type:inline-size;cursor:text;justify-self:center;width:min(100%,max(200px,calc(var(--view,100svh) - 200px)))}
 @media(min-width:760px){
- .play{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto auto;gap:16px 36px}
- .stage{grid-area:1/1/3/2;width:clamp(320px,calc(100svh - 354px),480px)}
- .entry,.panel{grid-column:2}
- .panel{grid-row:2;align-content:start}
- .hint{grid-area:3/1/4/2;width:0;min-width:100%;margin-top:-6px}
- .code{grid-area:4/1/5/3;margin-top:20px}
- .play textarea{height:220px}
+ .play{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;gap:16px 36px}
+ .play>h2{grid-column:1/3}
+ .stage{grid-area:2/1/4/2;width:clamp(320px,calc(100svh - 380px),480px)}
+ .entry{grid-area:2/2}
+ .panel{grid-area:3/2;align-content:start}
+ .hint{grid-area:4/1/5/2;width:0;min-width:100%;margin-top:-6px}
+ .code{grid-area:5/1/6/3;margin-top:20px}
+ .play textarea{max-height:220px}
 }
 /* Every color on every board. Change one here, or in your dev tools, and the boards repaint. */
 @font-palette-values --board {
@@ -118,11 +120,15 @@ button,.btn,label{-webkit-user-select:none;user-select:none}
 .bar button::after{content:"";position:absolute;inset:-8px -6px} /* 44px to tap */
 .bar button:disabled{opacity:.3;cursor:default;background:none}
 .bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
-textarea{display:block;width:100%;margin-top:6px;height:80px;min-height:56px;resize:vertical;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);padding:12px 14px;font-size:17px;line-height:1.55}
+textarea{display:block;width:100%;margin-top:6px;field-sizing:content;max-height:86px;resize:none;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);padding:12px 14px;font-size:17px;line-height:1.55}
 button,.btn{font:500 16px/1 Jost,Futura,system-ui,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:0;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 @media(hover:hover){:is(button,.btn):not(:disabled,.lines *):hover{border-color:var(--bright);color:var(--bright)}.hero a.go:hover{background:var(--bright);color:#fff}}
 
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+textarea:focus-visible{outline:none}
+.ideas{display:flex;flex-wrap:wrap;gap:6px;height:40px;margin-top:8px;overflow:hidden}
+.ideas button{min-height:40px;padding:0 10px;border-color:transparent;background:var(--soft);font:400 16px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace;text-transform:none}
+.ideas :focus-visible{outline-offset:-3px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media(max-width:430px){.hero .row{gap:6px}.hero .btn{padding:0 8px}}
 .black{background:#0a0a0a;color:#fff}
@@ -165,9 +171,9 @@ details .green{font-palette:--green}
  details[open]::details-content{height:auto}
 }
 @media(max-width:600px){summary{grid-template-columns:minmax(0,1fr) 12px}summary code,summary span{grid-column:1}summary::after{grid-area:1/2}}
-.code h2,.custom h2{font-size:clamp(22px,2.6vw,28px)}
+.code h2,.launch h2,.custom h2{font-size:clamp(22px,2.6vw,28px)}
 .code h2{margin:10px 0 8px}
-.custom h2{margin:0 0 14px}
+.launch h2,.custom h2{margin:0 0 14px}
 .code p{margin-bottom:16px}
 pre{margin:0 0 14px;padding:14px 16px;background:var(--soft);color:#24292e;font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
 /* Tokens colored once with Shiki (github-light) and pasted into the page. */
@@ -176,6 +182,7 @@ pre .t{color:#22863a}pre .k{color:#d73a49}pre .f{color:#6f42c1}pre .s{color:#032
 pre mark{display:block;margin:0 -16px;padding:0 16px;background:#dbe7f4;color:inherit}
 pre .c,pre mark.off,pre mark.off i{color:#646c76}
 .how p+p{margin-top:14px}
+.launch{padding-top:0}.launch video{margin-top:0;border:2px solid var(--ink)}
 .app h2{margin-bottom:8px}
 video{display:block;width:100%;height:auto;margin-top:20px;background:var(--soft)}
 </style>
@@ -191,14 +198,16 @@ video{display:block;width:100%;height:auto;margin-top:20px;background:var(--soft
 <header class="band hero">
   <h1>chess.ttf</h1>
   <p>A full chess game embedded in a font. By <a href="https://x.com/fernandorojo" target="_blank" rel="noopener">@fernandorojo</a>.</p>
-  <div class="row"><a class="btn go" href="chess.zip" download>Download font</a><a class="btn" href="#playground">Try playground</a><a class="btn" href="https://github.com/nandorojo/chessboardfont" target="_blank" rel="noopener">GitHub</a></div>
+  <div class="row"><a class="btn go" href="chess.zip" download>Download font</a><a class="btn" href="https://github.com/nandorojo/chessboardfont" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://x.com/fernandorojo/status/2138650999158153343" target="_blank" rel="noopener">Tweet</a></div>
 </header>
 
 <section class="band play" id="playground">
+  <h2>Playground</h2>
   <div class="entry"><div class="bar"><label for="moves">Type some moves</label>
       <button id="prev" aria-label="Delete the last move" title="Delete the last move"><svg viewBox="0 0 20 20"><path d="M17 10H4M9 4.5 3.5 10 9 15.5"/></svg></button>
       <button id="next" aria-label="Type it again" title="Type it again"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 4.5l5.5 5.5-5.5 5.5"/></svg></button></div>
-    <textarea id="moves" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="Like d4 d5 c4"></textarea></div>
+    <textarea id="moves" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="Like d4 d5 c4"></textarea>
+    <div class="ideas" id="ideas" role="group" aria-label="Legal moves"></div></div>
   <div class="stage" id="stage"><div id="board" role="img" aria-label="Chessboard">e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O</div>
     <noscript><input class="nojs" value="e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O" aria-label="Type moves here" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus></noscript></div>
   <p class="hint">Try to inspect element and select the board. It’s just text! The board above works in software like Microsoft Word as a plain font.</p>
@@ -221,6 +230,11 @@ video{display:block;width:100%;height:auto;margin-top:20px;background:var(--soft
 &lt;/<i class="t">style</i>&gt;</pre>
     <div class="row"><button id="copy">Copy code</button><a class="btn" id="fiddle" href="https://jsfiddle.net/" target="_blank" rel="noopener">Open in JSFiddle</a></div>
   </div>
+</section>
+
+<section class="band launch">
+  <h2>Launch video</h2>
+  <video src="launch.mp4" poster="launch.webp" width="1920" height="1080" aria-label="Typing d4 d5, then switching the font to chess.ttf. The text turns into a chessboard. Typing Bf4 and c5 moves the pieces." controls muted loop playsinline preload="none"></video>
 </section>
 
 <section class="band custom">
@@ -323,7 +337,7 @@ const board = $("board"), moves = $("moves");
 const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch {} } };
 
 // Where each move ends in the text, so the arrows can delete and retype it.
-// Nothing here knows chess: the board just gets a shorter string.
+// The board just gets a shorter string.
 function ends(text) {
   const skip = "\\{[^}]*\\}?|\\[[^\\]]*\\]?|\\((?:[^()]|\\([^()]*\\))*\\)?";
   const uci = /^\s*[a-h][12][a-h][1-8][qrbn]?(\s*[a-h][1-8][a-h][1-8][qrbn]?)*\s*$/.test(text);
@@ -333,10 +347,97 @@ function ends(text) {
   for (const m of text.matchAll(new RegExp(`(${skip})|(${move})`, "g"))) if (m[2]) out.push(m.index + m[0].length);
   return out;
 }
+// Just enough chess to suggest a few legal moves. The board doesn't use any of this, the font plays the moves by itself.
+const DIAG = [[1,1],[1,-1],[-1,1],[-1,-1]], LINE = [[1,0],[-1,0],[0,1],[0,-1]];
+const DIRS = { N: [[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]], B: DIAG, R: LINE, Q: [...DIAG, ...LINE], K: [...DIAG, ...LINE] };
+const WORTH = { P: 1, N: 3, B: 3, R: 5, Q: 9, K: 99 }, RIGHTS = { 0: "Q", 4: "KQ", 7: "K", 56: "q", 60: "kq", 63: "k" };
+const kind = p => p.toUpperCase(), mine = (p, w) => p && (p === kind(p)) === w, square = i => "abcdefgh"[i % 8] + ((i >> 3) + 1);
+function hits(b, i) { // the squares a piece attacks
+  const k = kind(b[i]), up = b[i] === k ? 1 : -1, out = [];
+  for (const [x, y] of k === "P" ? [[-1, up], [1, up]] : DIRS[k])
+    for (let f = i % 8 + x, r = (i >> 3) + y; f >= 0 && f < 8 && r >= 0 && r < 8; f += x, r += y) {
+      out.push(f + r * 8);
+      if (b[f + r * 8] || "PNK".includes(k)) break;
+    }
+  return out;
+}
+const hitters = (b, t, w) => b.flatMap((p, i) => mine(p, w) && hits(b, i).includes(t) ? [WORTH[kind(p)]] : []);
+const inCheck = (b, w) => hitters(b, b.indexOf(w ? "K" : "k"), !w).length > 0;
+function candidates({ b, ep, rights }, w) {
+  const out = [];
+  b.forEach((p, f) => {
+    if (!mine(p, w)) return;
+    const k = kind(p), up = w ? 8 : -8, home = w ? 4 : 60;
+    let to = hits(b, f).filter(t => !mine(b[t], w));
+    if (k === "P") {
+      to = to.filter(t => b[t] || t === ep);
+      if (!b[f + up]) { to.push(f + up); if (f >> 3 === (w ? 1 : 6) && !b[f + 2 * up]) to.push(f + 2 * up) }
+    }
+    for (const t of to) for (const promo of k === "P" && (t < 8 || t > 55) ? "QRBN" : [""]) out.push({ f, t, k, promo });
+    if (k === "K" && f === home) {
+      if (rights.includes(w ? "K" : "k") && !b[f + 1] && !b[f + 2]) out.push({ f, t: f + 2, k, promo: "", castle: "O-O" });
+      if (rights.includes(w ? "Q" : "q") && !b[f - 1] && !b[f - 2] && !b[f - 3]) out.push({ f, t: f - 2, k, promo: "", castle: "O-O-O" });
+    }
+  });
+  return out;
+}
+function play({ b, ep, rights }, { f, t, k, promo, castle }, w) {
+  const n = [...b], up = w ? 8 : -8;
+  n[t] = promo ? (w ? promo : promo.toLowerCase()) : b[f];
+  n[f] = "";
+  if (k === "P" && t === ep) n[t - up] = "";
+  if (castle) { const r = t > f ? f + 3 : f - 4; n[(f + t) / 2] = b[r]; n[r] = "" }
+  for (const i of [f, t]) for (const c of RIGHTS[i] ?? "") rights = rights.replace(c, "");
+  return { b: n, w: !w, rights, ep: k === "P" && Math.abs(t - f) === 16 ? (f + t) / 2 : -1 };
+}
+const isLegal = (s, m, w) => !inCheck(play(s, m, w).b, w) && !(m.castle && (inCheck(s.b, w) || hitters(s.b, (m.f + m.t) / 2, !w).length));
+function position(text) {
+  const start = "RNBQKBNRPPPPPPPP" + " ".repeat(32) + "pppppppprnbqkbnr";
+  let s = { b: [...start].map(c => c.trim()), w: true, rights: "KQkq", ep: -1 }, from = 0;
+  for (const to of ends(text).slice(1)) {
+    const word = text.slice(from, to).match(/(?:[oO0]-[oO0](?:-[oO0])?|[KQRBNkqrn♔-♟]?[a-hA-H]?[1-8]?[xX]?[a-hA-H][1-8](?:=?[QRBNqrbn])?)[+#]?$/)?.[0].replace(/[+#=x]/gi, "");
+    from = to;
+    if (!word) continue;
+    const castle = /^[oO0]/.test(word) && (word.length > 3 ? "O-O-O" : "O-O");
+    const [, k = "", file, rank, t, promo] = castle ? [] : word.match(/^([KQRBNkqrn♔-♟]?)([a-hA-H]?)([1-8]?)([a-hA-H][1-8])([QRBNqrbn]?)$/) ?? [];
+    if (!castle && !t) continue;
+    const piece = /[♔-♟]/.test(k) ? "KQRBNP"[(k.charCodeAt(0) - 0x2654) % 6] : kind(k), exact = !k && file && rank;
+    for (const w of [s.w, !s.w]) {
+      let c = candidates(s, w).filter(m => castle ? m.castle === castle : (exact || !m.castle) && square(m.t) === t.toLowerCase() && (exact || m.k === (piece || "P"))
+        && (!file || square(m.f)[0] === file.toLowerCase()) && (!rank || square(m.f)[1] === rank) && m.promo === (m.promo && (kind(promo) || "Q")));
+      if (c.length > 1) c = c.filter(m => isLegal(s, m, w));
+      if (c.length) { s = play(s, c[0], w); break }
+    }
+  }
+  return s;
+}
+// Every legal move, written the PGN way, the more natural ones first.
+function legalMoves(text) {
+  const s = position(text), { b, w } = s, all = candidates(s, w).filter(m => isLegal(s, m, w));
+  const risk = (b, i) => { // what you could lose on this square
+    const them = hitters(b, i, !w), worth = WORTH[kind(b[i])];
+    return them.length ? Math.max(0, worth - (hitters(b, i, w).length ? Math.min(...them) : 0)) : 0;
+  };
+  return all.map(m => {
+    const { f, t, k, promo, castle } = m, after = play(s, m, w), took = b[t] || (k === "P" && t === s.ep && "p");
+    const check = inCheck(after.b, !w), mate = check && !candidates(after, !w).some(x => isLegal(after, x, !w));
+    const same = all.filter(x => x.k === k && x.t === t && x.f !== f), file = t % 8, row = w ? t >> 3 : 7 - (t >> 3), began = (w ? f >> 3 : 7 - (f >> 3)) < 2;
+    const which = k === "P" ? (took ? square(f)[0] : "") : !same.length ? "" : same.every(x => x.f % 8 !== f % 8) ? square(f)[0] : same.every(x => x.f >> 3 !== f >> 3) ? square(f)[1] : square(f);
+    let score = mate ? 1e4 : 10 * ((took ? WORTH[kind(took)] : 0) + (promo ? WORTH[promo] : 0) - risk(after.b, t)) + (k === "K" ? 0 : 8 * risk(b, f)) + check;
+    if (castle) score += 9;
+    else if (k === "K") score -= 6;
+    else if (k === "Q") score -= 2;
+    else if (k === "P") score += began && row === 3 ? [0, 0, 5, 9, 9, 2, -2, 0][file] : row === 2 ? 1 : 0;
+    else if (k !== "R") score += (began ? 3 : 0) + (k === "N" ? [-4, 0, 5, 2, 2, 5, 0, -4][file] * (row === 2 || file % 7 === 0) : row > 1 && row < 5 ? 2 : 0);
+    return [score, (castle || (k === "P" ? "" : k) + which + (took ? "x" : "") + square(t) + (promo && "=" + promo)) + (mate ? "#" : check ? "+" : "")];
+  }).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+}
+
 let full = ""; // what → can still type back
 
 // The block under the board: the same board as a snippet you can paste.
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const ideas = $("ideas"), grows = CSS.supports("field-sizing", "content"); // the text box grows by itself, except in older browsers
 function draw() {
   const text = moves.value.replace(/\s+/g, " ").trim(), off = board.classList.contains("asText");
   board.textContent = text || "\u00a0";
@@ -348,6 +449,12 @@ function draw() {
   $("codeFont").classList.toggle("off", off);
   $("prev").disabled = !text;
   $("next").disabled = moves.value === full;
+  if (!grows) { moves.style.height = 0; moves.style.height = moves.scrollHeight + 4 + "px" }
+  if (ideas.dataset.for !== text) {
+    ideas.dataset.for = text;
+    ideas.replaceChildren(...legalMoves(text).slice(0, 12).map(move => Object.assign(document.createElement("button"), { textContent: move, type: "button" })));
+  }
+  for (const b of ideas.children) b.style.visibility = b.offsetTop > ideas.firstChild.offsetTop ? "hidden" : ""; // one row
   store.set("chess.ttf:moves", full);
 }
 function load(text) {
@@ -362,6 +469,16 @@ function step(by) {
   moves.scrollTop = moves.scrollHeight;
   draw();
 }
+ideas.onmousedown = e => e.preventDefault(); // the text box keeps its cursor, and a phone its keyboard
+ideas.onclick = e => {
+  const move = e.target.closest("button")?.textContent;
+  if (!move) return;
+  const text = moves.value.trimEnd(), end = ends(text).at(-1), half = /^\s*[KQRBN]?[a-h]?x?$/.test(text.slice(end)); // swap a half typed move for this one
+  load(((half ? text.slice(0, end) : text) + " " + move).trim());
+  moves.setSelectionRange(moves.value.length, moves.value.length);
+  moves.scrollTop = moves.scrollHeight;
+  if (document.activeElement !== moves) ideas.firstChild?.focus({ preventScroll: true });
+};
 $("prev").onclick = () => step(-1);
 $("next").onclick = () => step(1);
 
@@ -416,16 +533,17 @@ $("copy").onclick = async e => {
   setTimeout(() => b.textContent = "Copy code", 1500);
 };
 
-// The recording plays while it is on screen, unless you paused it or prefer less motion.
-const video = $("keynote");
-let visible = false, paused = matchMedia("(prefers-reduced-motion:reduce)").matches;
-video.onpause = () => paused = visible;
-video.onplay = () => paused = false;
-new IntersectionObserver(([e]) => {
-  visible = e.isIntersecting;
-  if (!visible) video.pause();
-  else if (!paused) video.play().catch(() => {});
-}, { threshold: .4 }).observe(video);
+// A video plays while it is on screen, unless you paused it or prefer less motion.
+for (const video of document.querySelectorAll("video")) {
+  let visible = false, paused = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  video.onpause = () => paused = visible;
+  video.onplay = () => paused = false;
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (!visible) video.pause();
+    else if (!paused) video.play().catch(() => {});
+  }, { threshold: .4 }).observe(video);
+}
 
 // Keep the board and the text box on screen together above a phone keyboard.
 const view = window.visualViewport;
